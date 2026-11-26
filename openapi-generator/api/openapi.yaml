@@ -100,7 +100,7 @@ info:
     name: AGPL-3.0-or-later
     url: https://www.gnu.org/licenses/agpl-3.0.txt
   title: Lichess.org API reference
-  version: 2.0.180
+  version: 2.0.181
   x-logo:
     url: https://lichess.org/assets/logo/lichess-pad12.svg
 servers:
@@ -4772,6 +4772,14 @@ paths:
         schema:
           type: string
         style: simple
+      - description: Include the list of topics for each study
+        explode: true
+        in: query
+        name: topics
+        required: false
+        schema:
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -25785,6 +25793,8 @@ components:
         name: Example study
         createdAt: 1793058160478
         updatedAt: 1793058160499
+        topics:
+        - Broadcast
     broadcasts-getOfficialBroadcasts.json:
       value:
         tour:
@@ -36485,6 +36495,12 @@ components:
           description: The study last update date
           format: int64
           type: integer
+        topics:
+          description: The list of topics for the study
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - createdAt
       - id

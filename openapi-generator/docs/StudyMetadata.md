@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** | The study name | 
 **CreatedAt** | **int64** | The study creation date | 
 **UpdatedAt** | **int64** | The study last update date | 
+**Topics** | Pointer to **[]string** | The list of topics for the study | [optional] 
 
 ## Methods
 
@@ -107,6 +108,31 @@ and a boolean to check if the value has been set.
 
 SetUpdatedAt sets UpdatedAt field to given value.
 
+
+### GetTopics
+
+`func (o *StudyMetadata) GetTopics() []string`
+
+GetTopics returns the Topics field if non-nil, zero value otherwise.
+
+### GetTopicsOk
+
+`func (o *StudyMetadata) GetTopicsOk() (*[]string, bool)`
+
+GetTopicsOk returns a tuple with the Topics field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTopics
+
+`func (o *StudyMetadata) SetTopics(v []string)`
+
+SetTopics sets Topics field to given value.
+
+### HasTopics
+
+`func (o *StudyMetadata) HasTopics() bool`
+
+HasTopics returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

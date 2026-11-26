@@ -705,7 +705,7 @@ Name | Type | Description  | Notes
 
 ## StudyListMetadata
 
-> StudyMetadata StudyListMetadata(ctx, username).Execute()
+> StudyMetadata StudyListMetadata(ctx, username).Topics(topics).Execute()
 
 List studies of a user
 
@@ -725,10 +725,11 @@ import (
 
 func main() {
 	username := "username_example" // string | The user whose studies we list
+	topics := true // bool | Include the list of topics for each study (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StudiesAPI.StudyListMetadata(context.Background(), username).Execute()
+	resp, r, err := apiClient.StudiesAPI.StudyListMetadata(context.Background(), username).Topics(topics).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StudiesAPI.StudyListMetadata``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -754,6 +755,7 @@ Other parameters are passed through a pointer to a apiStudyListMetadataRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **topics** | **bool** | Include the list of topics for each study | 
 
 ### Return type
 
