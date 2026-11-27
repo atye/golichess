@@ -7103,6 +7103,9 @@ type StudyMetadata struct {
 	// Name The study name
 	Name string `json:"name"`
 
+	// Topics The list of topics for the study
+	Topics *[]string `json:"topics,omitempty"`
+
 	// UpdatedAt The study last update date
 	UpdatedAt int64 `json:"updatedAt"`
 }
@@ -8800,6 +8803,12 @@ type ApiStudyPostFormdataBody struct {
 
 // ApiStudyPostFormdataBodyVisibility defines model for ApiStudyPostFormdataBody.Visibility.
 type ApiStudyPostFormdataBodyVisibility string
+
+// StudyListMetadataParams defines parameters for StudyListMetadata.
+type StudyListMetadataParams struct {
+	// Topics Include the list of topics for each study
+	Topics *bool `form:"topics,omitempty" json:"topics,omitempty"`
+}
 
 // StudyExportAllPgnParams defines parameters for StudyExportAllPgn.
 type StudyExportAllPgnParams struct {
@@ -13634,7 +13643,7 @@ type ClientInterface interface {
 	// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
 	//
 	// Corresponds with GET /api/study/by/{username} (the `StudyListMetadata` operationId).
-	StudyListMetadata(ctx context.Context, username string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	StudyListMetadata(ctx context.Context, username string, params *StudyListMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StudyExportAllPgn Export all studies of a user
 	//
@@ -17342,8 +17351,8 @@ func (c *Client) ApiStudyPostWithFormdataBody(ctx context.Context, body ApiStudy
 // Studies are streamed as [ndjson](#description/streaming-with-nd-json).
 //
 // Corresponds with GET /api/study/by/{username} (the `StudyListMetadata` operationId).
-func (c *Client) StudyListMetadata(ctx context.Context, username string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStudyListMetadataRequest(c.Server, username)
+func (c *Client) StudyListMetadata(ctx context.Context, username string, params *StudyListMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStudyListMetadataRequest(c.Server, username, params)
 	if err != nil {
 		return nil, err
 	}
@@ -25043,7 +25052,7 @@ func NewApiStudyPostRequestWithBody(server string, contentType string, body io.R
 }
 
 // NewStudyListMetadataRequest constructs an http.Request for the StudyListMetadata method
-func NewStudyListMetadataRequest(server string, username string) (*http.Request, error) {
+func NewStudyListMetadataRequest(server string, username string, params *StudyListMetadataParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25066,6 +25075,33 @@ func NewStudyListMetadataRequest(server string, username string) (*http.Request,
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Topics != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "topics", *params.Topics, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -31711,7 +31747,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/study/by/{username} (the `StudyListMetadata` operationId).
-	StudyListMetadataWithResponse(ctx context.Context, username string, reqEditors ...RequestEditorFn) (*StudyListMetadataResponse, error)
+	StudyListMetadataWithResponse(ctx context.Context, username string, params *StudyListMetadataParams, reqEditors ...RequestEditorFn) (*StudyListMetadataResponse, error)
 
 	// StudyExportAllPgnWithResponse Export all studies of a user
 	//
@@ -44631,8 +44667,8 @@ func (c *ClientWithResponses) ApiStudyPostWithFormdataBodyWithResponse(ctx conte
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/study/by/{username} (the `StudyListMetadata` operationId).
-func (c *ClientWithResponses) StudyListMetadataWithResponse(ctx context.Context, username string, reqEditors ...RequestEditorFn) (*StudyListMetadataResponse, error) {
-	rsp, err := c.StudyListMetadata(ctx, username, reqEditors...)
+func (c *ClientWithResponses) StudyListMetadataWithResponse(ctx context.Context, username string, params *StudyListMetadataParams, reqEditors ...RequestEditorFn) (*StudyListMetadataResponse, error) {
+	rsp, err := c.StudyListMetadata(ctx, username, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
