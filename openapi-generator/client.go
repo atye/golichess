@@ -3,7 +3,7 @@ Lichess.org API reference
 
 # Introduction Welcome to the reference for the Lichess API! Lichess is free/libre, open-source chess server powered by volunteers and donations. - Get help in the [Lichess Discord channel](https://discord.gg/lichess) - API demo app with OAuth2 login and gameplay: [source](https://github.com/lichess-org/api-demo) / [demo](https://lichess-org.github.io/api-demo/) - API UI app with OAuth2 login and endpoint forms: [source](https://github.com/lichess-org/api-ui) / [website](https://lichess.org/api/ui) - [Contribute to this documentation on Github](https://github.com/lichess-org/api) - Check out [Lichess widgets to embed in your website](https://lichess.org/developers) - [Download all Lichess rated games](https://database.lichess.org/) - [Download all Lichess puzzles with themes, ratings and votes](https://database.lichess.org/#puzzles) - [Download all evaluated positions](https://database.lichess.org/#evals)  ## Endpoint All requests go to `https://lichess.org` (unless otherwise specified).  ## Clients - [Python general API](https://github.com/lichess-org/berserk) - [MicroPython general API](https://github.com/mkomon/uberserk) - [Python general API - async](https://pypi.org/project/async-lichess-sdk) - [Python Lichess Bot](https://github.com/lichess-bot-devs/lichess-bot) - [Python Board API for Certabo](https://github.com/haklein/certabo-lichess) - [Java general API](https://github.com/tors42/chariot) - [JavaScript & TypeScript general API](https://github.com/devjiwonchoi/equine) - [Rust general API](https://github.com/obazin/litchee) - [LichessNET - C# API Wrapper](https://github.com/Rabergsel/LichessNET) - [.NET general API](https://github.com/Dblike/LichessSharp)  ## User-Agent header All requests going to lichess.org MUST include a `User-Agent` header with your website URL, or the name of your application, or a contact email. For example: `User-Agent: https://mychessapp.example.com/`. We'll use it to contact you in case of a problem, and to let you know about breaking changes to the API. Requests missing an appropriate `User-Agent` header may be rejected or rate limited.  ## Rate limiting All requests are rate limited using various strategies, to ensure the API remains responsive for everyone. Only make one request at a time. If you receive an HTTP response with a [429 status](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#429), you have exceded one of the rate limits. In most cases, waiting one minute before retrying will be sufficient, but some limits may require longer. Reduce your request frequency before retrying.  ## Streaming with ND-JSON Some API endpoints stream their responses as [Newline Delimited JSON a.k.a. **nd-json**](https://github.com/ndjson/ndjson-spec), with one JSON object per line.  Here's a [JavaScript utility function](https://gist.github.com/ornicar/a097406810939cf7be1df8ea30e94f3e) to help reading NDJSON streamed responses.  ## Authentication ### Which authentication method is right for me? [Read about the Lichess API authentication methods and code examples](https://github.com/lichess-org/api-demo/blob/master/example/README.md)  ### Personal Access Token Personal API access tokens allow you to quickly interact with Lichess API without going through an OAuth flow. - [Generate a personal access token](https://lichess.org/account/oauth/token) - `curl https://lichess.org/api/account -H \"Authorization: Bearer {token}\"` - [NodeJS example](https://github.com/lichess-org/api-demo/tree/master/example/oauth-personal-token)  ### Token Security - Keep your tokens secret. Do not share them in public repositories or public forums. - Your tokens can be used to make your account perform arbitrary actions (within the limits of the tokens' scope). You remain responsible for all activities on your account. - Do not hardcode tokens in your application's code. Use environment variables or a secure storage and ensure they are not shipped/exposed to users. Be especially careful that they are not included in frontend bundles or apps that are shipped to users. - If you suspect a token has been compromised, revoke it immediately.  To see your active tokens or revoke them, see [your Personal API access tokens](https://lichess.org/account/oauth/token).  ### Authorization Code Flow with PKCE The authorization code flow with PKCE allows your users to **login with Lichess**. Lichess supports unregistered and public clients (no client authentication, choose any unique client id). The only accepted code challenge method is `S256`. Access tokens are long-lived (expect one year), unless they are revoked. Refresh tokens are not supported.  See the [documentation for the OAuth endpoints](#tag/OAuth) or the [PKCE RFC](https://datatracker.ietf.org/doc/html/rfc7636#section-4) for a precise protocol description.  - [Demo app](https://lichess-org.github.io/api-demo/) - [Minimal client-side example](https://github.com/lichess-org/api-demo/tree/master/example/oauth-app) - [Flask/Python example](https://github.com/lakinwecker/lichess-oauth-flask) - [Java example](https://github.com/tors42/lichess-oauth-pkce-app) - [NodeJS Passport strategy to login with Lichess OAuth2](https://www.npmjs.com/package/passport-lichess)  #### Real life examples - [PyChess](https://github.com/gbtami/pychess-variants) ([source code](https://github.com/gbtami/pychess-variants)) - [Lichess4545](https://www.lichess4545.com/) ([source code](https://github.com/cyanfish/heltour)) - [English Chess Federation](https://ecf.octoknight.com/) - [mktour](https://mktour.org) ([source code](https://github.com/mkeverything/mktour))  ### Token format Access tokens and authorization codes match `^[A-Za-z0-9_]+$`. The length of tokens can be increased without notice. Make sure your application can handle at least 512 characters. By convention tokens have a recognizable prefix, but do not rely on this. 
 
-API version: 2.0.181
+API version: 2.0.182
 Contact: contact@lichess.org
 */
 
@@ -43,7 +43,7 @@ var (
 	queryDescape    = strings.NewReplacer( "%5B", "[", "%5D", "]" )
 )
 
-// APIClient manages communication with the Lichess.org API reference API v2.0.181
+// APIClient manages communication with the Lichess.org API reference API v2.0.182
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -106,14 +106,26 @@ type service struct {
 
 // NewAPIClient creates a new API client. Requires a userAgent string describing your application.
 // optionally a custom http.Client to allow for advanced features such as caching.
+//
+// When no http.Client is supplied, the client follows redirects like
+// http.DefaultClient does, but a redirect that leaves the origin (scheme, host
+// and port) of the original request is followed without the client's
+// credentials: the API keys of this API, Authorization, Cookie and the
+// configured DefaultHeader values are removed from the redirected request,
+// as is the Referer naming the previous URL.
+// Supply an http.Client with its own CheckRedirect to use another policy.
 func NewAPIClient(cfg *Configuration) *APIClient {
-	if cfg.HTTPClient == nil {
-		cfg.HTTPClient = http.DefaultClient
-	}
-
 	c := &APIClient{}
 	c.cfg = cfg
 	c.common.client = c
+
+	if cfg.HTTPClient == nil {
+		// Start from http.DefaultClient so that a Transport, Jar or Timeout set
+		// on it process-wide is kept; only the redirect policy differs.
+		httpClient := *http.DefaultClient
+		httpClient.CheckRedirect = c.checkRedirect
+		cfg.HTTPClient = &httpClient
+	}
 
 	// API Services
 	c.AccountAPI = (*AccountAPIService)(&c.common)
@@ -142,6 +154,129 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.UsersAPI = (*UsersAPIService)(&c.common)
 
 	return c
+}
+
+// credentialHeaders are the request headers that carry this client's
+// credentials. They do not follow a redirect to another origin.
+var credentialHeaders = []string{"Authorization", "Cookie"}
+
+// credentialQueryParams are the query parameters that carry this client's
+// credentials. They do not follow a redirect to another origin.
+var credentialQueryParams = []string{ }
+
+// checkRedirect is the redirect policy of the http.Client built by NewAPIClient
+// when none is supplied. It keeps net/http's limit of 10 redirects and lets a
+// redirect within the origin of the original request through unchanged. A
+// redirect to another origin is still followed, but without the credentials
+// this client adds to every request. net/http drops Authorization on a
+// cross-host redirect by itself; it knows nothing about API keys sent in other
+// headers or in the query, nor about the configured default headers, and the
+// Referer it adds names the previous URL, query string included.
+func (c *APIClient) checkRedirect(req *http.Request, via []*http.Request) error {
+	if len(via) >= 10 {
+		return errors.New("stopped after 10 redirects")
+	}
+	if !leftOrigin(via, req) {
+		return nil
+	}
+	for _, name := range credentialHeaders {
+		deleteHeader(req.Header, name)
+	}
+	for name := range c.cfg.DefaultHeader {
+		deleteHeader(req.Header, name)
+	}
+	// net/http fills in Referer with the previous request's URL, query string
+	// included, before it calls this policy; on another origin it would carry
+	// a credential query parameter along.
+	deleteHeader(req.Header, "Referer")
+	deleteQueryParams(req.URL, credentialQueryParams)
+	return nil
+}
+
+// leftOrigin reports whether req, or any redirect before it, is on another
+// origin than the original request. net/http rebuilds every redirected
+// request from the original one, so once a chain has left the origin the
+// credentials must stay off even on a hop that comes back, as net/http does
+// for Authorization since CVE-2024-45336.
+func leftOrigin(via []*http.Request, req *http.Request) bool {
+	origin := via[0].URL
+	for _, hop := range via[1:] {
+		if !sameOrigin(origin, hop.URL) {
+			return true
+		}
+	}
+	return !sameOrigin(origin, req.URL)
+}
+
+// deleteHeader removes every entry of h whose name equals name ignoring
+// case. Header.Del removes the canonical spelling only; a name that reached
+// the request in another spelling would survive it.
+func deleteHeader(h http.Header, name string) {
+	for key := range h {
+		if strings.EqualFold(key, name) {
+			delete(h, key)
+		}
+	}
+}
+
+// deleteQueryParams removes the named query parameters, compared ignoring
+// case, from the raw query. The other segments are kept byte for byte and in
+// order, so a signed or pre-signed URL keeps its exact encoding, and a segment
+// that url.ParseQuery would reject is left alone rather than dropped.
+func deleteQueryParams(u *url.URL, names []string) {
+	if len(names) == 0 || u.RawQuery == "" {
+		return
+	}
+	parts := strings.Split(u.RawQuery, "&")
+	kept := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if isCredentialQueryParam(part, names) {
+			continue
+		}
+		kept = append(kept, part)
+	}
+	if len(kept) != len(parts) {
+		u.RawQuery = strings.Join(kept, "&")
+	}
+}
+
+// isCredentialQueryParam reports whether a raw key=value segment names one of
+// the credential parameters. The key is compared decoded, as the server reads
+// it, and as given when it does not decode.
+func isCredentialQueryParam(segment string, names []string) bool {
+	key := segment
+	if i := strings.IndexByte(segment, '='); i >= 0 {
+		key = segment[:i]
+	}
+	if decoded, err := url.QueryUnescape(key); err == nil {
+		key = decoded
+	}
+	for _, name := range names {
+		if strings.EqualFold(key, name) {
+			return true
+		}
+	}
+	return false
+}
+
+// sameOrigin reports whether two URLs share scheme, host and effective port.
+func sameOrigin(a, b *url.URL) bool {
+	return strings.EqualFold(a.Scheme, b.Scheme) &&
+		strings.EqualFold(a.Hostname(), b.Hostname()) &&
+		portOrDefault(a) == portOrDefault(b)
+}
+
+func portOrDefault(u *url.URL) string {
+	if port := u.Port(); port != "" {
+		return port
+	}
+	switch strings.ToLower(u.Scheme) {
+	case "http":
+		return "80"
+	case "https":
+		return "443"
+	}
+	return ""
 }
 
 func atoi(in string) (int, error) {

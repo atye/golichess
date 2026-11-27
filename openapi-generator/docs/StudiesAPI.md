@@ -725,7 +725,7 @@ import (
 
 func main() {
 	username := "username_example" // string | The user whose studies we list
-	topics := true // bool | Include the list of topics for each study (optional)
+	topics := true // bool | Include the list of topics for each study (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -755,7 +755,7 @@ Other parameters are passed through a pointer to a apiStudyListMetadataRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **topics** | **bool** | Include the list of topics for each study | 
+ **topics** | **bool** | Include the list of topics for each study | [default to false]
 
 ### Return type
 

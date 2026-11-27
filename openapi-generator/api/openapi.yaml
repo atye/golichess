@@ -100,7 +100,7 @@ info:
     name: AGPL-3.0-or-later
     url: https://www.gnu.org/licenses/agpl-3.0.txt
   title: Lichess.org API reference
-  version: 2.0.181
+  version: 2.0.182
   x-logo:
     url: https://lichess.org/assets/logo/lichess-pad12.svg
 servers:
@@ -4778,6 +4778,7 @@ paths:
         name: topics
         required: false
         schema:
+          default: false
           type: boolean
         style: form
       responses:
