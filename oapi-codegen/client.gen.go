@@ -4915,10 +4915,10 @@ type BroadcastPlayerEntry struct {
 	Name   string  `json:"name"`
 
 	// Performances Performance ratings by FIDE time control.
-	Performances *StatByFideTC `json:"performances,omitempty"`
-	Played       *int          `json:"played,omitempty"`
-	Rank         *int          `json:"rank,omitempty"`
-	Rating       *int          `json:"rating,omitempty"`
+	Performances *BroadcastPlayerPerformance `json:"performances,omitempty"`
+	Played       *int                        `json:"played,omitempty"`
+	Rank         *int                        `json:"rank,omitempty"`
+	Rating       *int                        `json:"rating,omitempty"`
 
 	// RatingDiffs Rating differences by FIDE time control.
 	RatingDiffs *StatByFideTC `json:"ratingDiffs,omitempty"`
@@ -4950,10 +4950,10 @@ type BroadcastPlayerEntryWithFideAndGames struct {
 	Name  string                `json:"name"`
 
 	// Performances Performance ratings by FIDE time control.
-	Performances *StatByFideTC `json:"performances,omitempty"`
-	Played       *int          `json:"played,omitempty"`
-	Rank         *int          `json:"rank,omitempty"`
-	Rating       *int          `json:"rating,omitempty"`
+	Performances *BroadcastPlayerPerformance `json:"performances,omitempty"`
+	Played       *int                        `json:"played,omitempty"`
+	Rank         *int                        `json:"rank,omitempty"`
+	Rating       *int                        `json:"rating,omitempty"`
 
 	// RatingDiffs Rating differences by FIDE time control.
 	RatingDiffs *StatByFideTC `json:"ratingDiffs,omitempty"`
@@ -4966,6 +4966,12 @@ type BroadcastPlayerEntryWithFideAndGames struct {
 
 	// Title only appears if the user is a titled player or a bot user
 	Title *Title `json:"title,omitempty"`
+}
+
+// BroadcastPlayerPerformance defines model for BroadcastPlayerPerformance.
+type BroadcastPlayerPerformance map[string]struct {
+	IsUncertain bool `json:"isUncertain"`
+	Rating      int  `json:"rating"`
 }
 
 // BroadcastPlayerTiebreak defines model for BroadcastPlayerTiebreak.
