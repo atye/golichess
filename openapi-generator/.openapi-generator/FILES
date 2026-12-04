@@ -100,6 +100,7 @@ docs/BroadcastPhotosValue.md
 docs/BroadcastPlayerEntry.md
 docs/BroadcastPlayerEntryWithFideAndGames.md
 docs/BroadcastPlayerEntryWithFideAndGamesAllOfFide.md
+docs/BroadcastPlayerPerformanceValue.md
 docs/BroadcastPlayerTiebreak.md
 docs/BroadcastPlayerWithFed.md
 docs/BroadcastPointStr.md
@@ -458,6 +459,7 @@ model_broadcast_photos_value.go
 model_broadcast_player_entry.go
 model_broadcast_player_entry_with_fide_and_games.go
 model_broadcast_player_entry_with_fide_and_games_all_of_fide.go
+model_broadcast_player_performance_value.go
 model_broadcast_player_tiebreak.go
 model_broadcast_player_with_fed.go
 model_broadcast_point_str.go

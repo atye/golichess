@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Played** | Pointer to **int32** |  | [optional] 
 **RatingDiffs** | Pointer to [**StatByFideTC**](StatByFideTC.md) | Rating differences by FIDE time control.  | [optional] 
 **RatingsMap** | Pointer to [**StatByFideTC**](StatByFideTC.md) | Player&#39;s ratings at the time of the tournament.  | [optional] 
-**Performances** | Pointer to [**StatByFideTC**](StatByFideTC.md) | Performance ratings by FIDE time control.  | [optional] 
+**Performances** | Pointer to [**map[string]BroadcastPlayerPerformanceValue**](BroadcastPlayerPerformanceValue.md) | Performance ratings by FIDE time control.  | [optional] 
 **Tiebreaks** | Pointer to [**[]BroadcastPlayerTiebreak**](BroadcastPlayerTiebreak.md) |  | [optional] 
 **Rank** | Pointer to **int32** |  | [optional] 
 
@@ -284,20 +284,20 @@ HasRatingsMap returns a boolean if a field has been set.
 
 ### GetPerformances
 
-`func (o *BroadcastPlayerEntry) GetPerformances() StatByFideTC`
+`func (o *BroadcastPlayerEntry) GetPerformances() map[string]BroadcastPlayerPerformanceValue`
 
 GetPerformances returns the Performances field if non-nil, zero value otherwise.
 
 ### GetPerformancesOk
 
-`func (o *BroadcastPlayerEntry) GetPerformancesOk() (*StatByFideTC, bool)`
+`func (o *BroadcastPlayerEntry) GetPerformancesOk() (*map[string]BroadcastPlayerPerformanceValue, bool)`
 
 GetPerformancesOk returns a tuple with the Performances field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPerformances
 
-`func (o *BroadcastPlayerEntry) SetPerformances(v StatByFideTC)`
+`func (o *BroadcastPlayerEntry) SetPerformances(v map[string]BroadcastPlayerPerformanceValue)`
 
 SetPerformances sets Performances field to given value.
 

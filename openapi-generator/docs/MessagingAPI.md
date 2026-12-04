@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## InboxUsername
 
-> Ok InboxUsername(ctx, username).Text(text).Execute()
+> Ok InboxUsername(ctx, username).Text(text).DestToken(destToken).Execute()
 
 Send a private message
 
@@ -31,10 +31,11 @@ import (
 func main() {
 	username := "someplayer" // string | 
 	text := "text_example" // string | 
+	destToken := "destToken_example" // string | Optional oauth token of the user you are sending a message to. It proves you have some kind of relationship with the user, and increases the chances of message delivery.  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MessagingAPI.InboxUsername(context.Background(), username).Text(text).Execute()
+	resp, r, err := apiClient.MessagingAPI.InboxUsername(context.Background(), username).Text(text).DestToken(destToken).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MessagingAPI.InboxUsername``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,6 +62,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **text** | **string** |  | 
+ **destToken** | **string** | Optional oauth token of the user you are sending a message to. It proves you have some kind of relationship with the user, and increases the chances of message delivery.  | 
 
 ### Return type
 

@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**StudyAllChaptersPgn**](StudiesAPI.md#StudyAllChaptersPgn) | **Get** /api/study/{studyId}.pgn | Export all chapters
 [**StudyChapterPgn**](StudiesAPI.md#StudyChapterPgn) | **Get** /api/study/{studyId}/{chapterId}.pgn | Export one study chapter
 [**StudyExportAllPgn**](StudiesAPI.md#StudyExportAllPgn) | **Get** /api/study/by/{username}/export.pgn | Export all studies of a user
+[**StudyListMember**](StudiesAPI.md#StudyListMember) | **Get** /api/study/member | List studies I contribute to
 [**StudyListMetadata**](StudiesAPI.md#StudyListMetadata) | **Get** /api/study/by/{username} | List studies of a user
 
 
@@ -697,6 +698,72 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/x-chess-pgn
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StudyListMember
+
+> StudyMetadata StudyListMember(ctx).Topics(topics).Execute()
+
+List studies I contribute to
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/atye/golichess/openapigenerator"
+)
+
+func main() {
+	topics := true // bool | Include the list of topics for each study (optional) (default to false)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StudiesAPI.StudyListMember(context.Background()).Topics(topics).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StudiesAPI.StudyListMember``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StudyListMember`: StudyMetadata
+	fmt.Fprintf(os.Stdout, "Response from `StudiesAPI.StudyListMember`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiStudyListMemberRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **topics** | **bool** | Include the list of topics for each study | [default to false]
+
+### Return type
+
+[**StudyMetadata**](StudyMetadata.md)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/x-ndjson
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
