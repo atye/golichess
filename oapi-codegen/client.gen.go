@@ -8835,6 +8835,12 @@ type StudyExportAllPgnParams struct {
 	Orientation *bool `form:"orientation,omitempty" json:"orientation,omitempty"`
 }
 
+// StudyListMemberParams defines parameters for StudyListMember.
+type StudyListMemberParams struct {
+	// Topics Include the list of topics for each study
+	Topics *bool `form:"topics,omitempty" json:"topics,omitempty"`
+}
+
 // StudyAllChaptersPgnParams defines parameters for StudyAllChaptersPgn.
 type StudyAllChaptersPgnParams struct {
 	// Clocks Include clock comments in the PGN moves, when available.
@@ -9787,6 +9793,13 @@ type GamePgn200JSONResponseBody struct {
 
 // InboxUsernameFormdataBody defines body for InboxUsername for application/x-www-form-urlencoded ContentType.
 type InboxUsernameFormdataBody struct {
+	// DestToken Optional oauth token of the user you are sending a message to.
+	// It proves you have some kind of relationship with the user, and increases the chances of message delivery.
+	//
+	//
+	// Example: lip_nqFyDraL8oe34LmicVpgYM6LP7YisyRU
+	DestToken *string `form:"destToken,omitempty" json:"destToken,omitempty"`
+
 	// Text Example: Thank you for the game!
 	Text string `form:"text" json:"text"`
 }
@@ -13660,6 +13673,17 @@ type ClientInterface interface {
 	// Corresponds with GET /api/study/by/{username}/export.pgn (the `StudyExportAllPgn` operationId).
 	StudyExportAllPgn(ctx context.Context, username string, params *StudyExportAllPgnParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// StudyListMember List studies I contribute to
+	//
+	// Get metadata (name and dates) of the studies the logged in user is a member of, but does not own.
+	// This is the list of the "Studies I contribute to" tab of the website: studies the user owns are not included,
+	// use [List studies of a user](#tag/studies/GET/api/study/by/{username}) for those.
+	// Public, unlisted, and private studies are included.
+	// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+	//
+	// Corresponds with GET /api/study/member (the `StudyListMember` operationId).
+	StudyListMember(ctx context.Context, params *StudyListMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// StudyAllChaptersPgn Export all chapters
 	//
 	// Download all chapters of a study in PGN format.
@@ -17378,6 +17402,27 @@ func (c *Client) StudyListMetadata(ctx context.Context, username string, params 
 // Corresponds with GET /api/study/by/{username}/export.pgn (the `StudyExportAllPgn` operationId).
 func (c *Client) StudyExportAllPgn(ctx context.Context, username string, params *StudyExportAllPgnParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStudyExportAllPgnRequest(c.Server, username, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// StudyListMember List studies I contribute to
+//
+// Get metadata (name and dates) of the studies the logged in user is a member of, but does not own.
+// This is the list of the "Studies I contribute to" tab of the website: studies the user owns are not included,
+// use [List studies of a user](#tag/studies/GET/api/study/by/{username}) for those.
+// Public, unlisted, and private studies are included.
+// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+//
+// Corresponds with GET /api/study/member (the `StudyListMember` operationId).
+func (c *Client) StudyListMember(ctx context.Context, params *StudyListMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStudyListMemberRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -25215,6 +25260,60 @@ func NewStudyExportAllPgnRequest(server string, username string, params *StudyEx
 	return req, nil
 }
 
+// NewStudyListMemberRequest constructs an http.Request for the StudyListMember method
+func NewStudyListMemberRequest(server string, params *StudyListMemberParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/study/member"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Topics != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "topics", *params.Topics, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewStudyAllChaptersPgnRequest constructs an http.Request for the StudyAllChaptersPgn method
 func NewStudyAllChaptersPgnRequest(server string, studyId string, params *StudyAllChaptersPgnParams) (*http.Request, error) {
 	var err error
@@ -31765,6 +31864,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/study/by/{username}/export.pgn (the `StudyExportAllPgn` operationId).
 	StudyExportAllPgnWithResponse(ctx context.Context, username string, params *StudyExportAllPgnParams, reqEditors ...RequestEditorFn) (*StudyExportAllPgnResponse, error)
+
+	// StudyListMemberWithResponse List studies I contribute to
+	//
+	// Get metadata (name and dates) of the studies the logged in user is a member of, but does not own.
+	// This is the list of the "Studies I contribute to" tab of the website: studies the user owns are not included,
+	// use [List studies of a user](#tag/studies/GET/api/study/by/{username}) for those.
+	// Public, unlisted, and private studies are included.
+	// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/study/member (the `StudyListMember` operationId).
+	StudyListMemberWithResponse(ctx context.Context, params *StudyListMemberParams, reqEditors ...RequestEditorFn) (*StudyListMemberResponse, error)
 
 	// StudyAllChaptersPgnWithResponse Export all chapters
 	//
@@ -38464,6 +38576,47 @@ func (r StudyExportAllPgnResponse) ContentType() string {
 	return ""
 }
 
+// StudyListMemberResponse200Headers the declared response headers of an HTTP 200 response for StudyListMember
+type StudyListMemberResponse200Headers struct {
+	AccessControlAllowOrigin *string
+}
+
+type StudyListMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *StudyListMemberResponse200Headers
+}
+
+// GetBody returns the raw response body bytes
+func (r StudyListMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StudyListMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StudyListMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StudyListMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // StudyAllChaptersPgnResponse200Headers the declared response headers of an HTTP 200 response for StudyAllChaptersPgn
 type StudyAllChaptersPgnResponse200Headers struct {
 	AccessControlAllowOrigin *string
@@ -44698,6 +44851,25 @@ func (c *ClientWithResponses) StudyExportAllPgnWithResponse(ctx context.Context,
 	return ParseStudyExportAllPgnResponse(rsp)
 }
 
+// StudyListMemberWithResponse List studies I contribute to
+//
+// Get metadata (name and dates) of the studies the logged in user is a member of, but does not own.
+// This is the list of the "Studies I contribute to" tab of the website: studies the user owns are not included,
+// use [List studies of a user](#tag/studies/GET/api/study/by/{username}) for those.
+// Public, unlisted, and private studies are included.
+// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/study/member (the `StudyListMember` operationId).
+func (c *ClientWithResponses) StudyListMemberWithResponse(ctx context.Context, params *StudyListMemberParams, reqEditors ...RequestEditorFn) (*StudyListMemberResponse, error) {
+	rsp, err := c.StudyListMember(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStudyListMemberResponse(rsp)
+}
+
 // StudyAllChaptersPgnWithResponse Export all chapters
 //
 // Download all chapters of a study in PGN format.
@@ -50784,6 +50956,35 @@ func ParseStudyExportAllPgnResponse(rsp *http.Response) (*StudyExportAllPgnRespo
 	response := &StudyExportAllPgnResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseStudyListMemberResponse parses an HTTP response from a StudyListMemberWithResponse call
+func ParseStudyListMemberResponse(rsp *http.Response) (*StudyListMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StudyListMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers StudyListMemberResponse200Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
