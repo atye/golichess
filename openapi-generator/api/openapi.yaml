@@ -100,7 +100,7 @@ info:
     name: AGPL-3.0-or-later
     url: https://www.gnu.org/licenses/agpl-3.0.txt
   title: Lichess.org API reference
-  version: 2.0.184
+  version: 2.0.186
   x-logo:
     url: https://lichess.org/assets/logo/lichess-pad12.svg
 servers:
@@ -1754,8 +1754,8 @@ paths:
         Games are sorted by reverse chronological order (most recent first).
         We recommend streaming the response, for it can be very long.
         <https://lichess.org/@/german11> for instance has more than 500,000 games.
-        The game stream is throttled, depending on who is making the request:
-          - Anonymous request: 20 games per second
+        The game stream is throttled. The effective rate may be lower than the base rates below.
+          - Anonymous request: 25 games per second
           - [OAuth2 authenticated](#description/authentication) request: 30 games per second
           - Authenticated, downloading your own games: 60 games per second
       operationId: apiGamesUser
