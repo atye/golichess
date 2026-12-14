@@ -5,17 +5,21 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
+**Url** | **string** | Path of the game on lichess.org, &#x60;/import/master/{id}/white&#x60; | 
 **Winner** | [**NullableGameColor**](GameColor.md) |  | 
 **White** | [**OpeningExplorerGamePlayer**](OpeningExplorerGamePlayer.md) |  | 
 **Black** | [**OpeningExplorerGamePlayer**](OpeningExplorerGamePlayer.md) |  | 
 **Year** | **int32** |  | 
 **Month** | **NullableString** | Month of the game, if known | 
+**Event** | Pointer to **NullableString** | Event tag of the game, null if unknown | [optional] 
+**Site** | Pointer to **NullableString** | Site tag of the game, null if unknown | [optional] 
+**Round** | Pointer to **NullableString** | Round tag of the game, null if unknown | [optional] 
 
 ## Methods
 
 ### NewOpeningExplorerMastersGame
 
-`func NewOpeningExplorerMastersGame(id string, winner NullableGameColor, white OpeningExplorerGamePlayer, black OpeningExplorerGamePlayer, year int32, month NullableString, ) *OpeningExplorerMastersGame`
+`func NewOpeningExplorerMastersGame(id string, url string, winner NullableGameColor, white OpeningExplorerGamePlayer, black OpeningExplorerGamePlayer, year int32, month NullableString, ) *OpeningExplorerMastersGame`
 
 NewOpeningExplorerMastersGame instantiates a new OpeningExplorerMastersGame object
 This constructor will assign default values to properties that have it defined,
@@ -48,6 +52,26 @@ and a boolean to check if the value has been set.
 `func (o *OpeningExplorerMastersGame) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetUrl
+
+`func (o *OpeningExplorerMastersGame) GetUrl() string`
+
+GetUrl returns the Url field if non-nil, zero value otherwise.
+
+### GetUrlOk
+
+`func (o *OpeningExplorerMastersGame) GetUrlOk() (*string, bool)`
+
+GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUrl
+
+`func (o *OpeningExplorerMastersGame) SetUrl(v string)`
+
+SetUrl sets Url field to given value.
 
 
 ### GetWinner
@@ -170,6 +194,111 @@ SetMonth sets Month field to given value.
 `func (o *OpeningExplorerMastersGame) UnsetMonth()`
 
 UnsetMonth ensures that no value is present for Month, not even an explicit nil
+### GetEvent
+
+`func (o *OpeningExplorerMastersGame) GetEvent() string`
+
+GetEvent returns the Event field if non-nil, zero value otherwise.
+
+### GetEventOk
+
+`func (o *OpeningExplorerMastersGame) GetEventOk() (*string, bool)`
+
+GetEventOk returns a tuple with the Event field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEvent
+
+`func (o *OpeningExplorerMastersGame) SetEvent(v string)`
+
+SetEvent sets Event field to given value.
+
+### HasEvent
+
+`func (o *OpeningExplorerMastersGame) HasEvent() bool`
+
+HasEvent returns a boolean if a field has been set.
+
+### SetEventNil
+
+`func (o *OpeningExplorerMastersGame) SetEventNil(b bool)`
+
+ SetEventNil sets the value for Event to be an explicit nil
+
+### UnsetEvent
+`func (o *OpeningExplorerMastersGame) UnsetEvent()`
+
+UnsetEvent ensures that no value is present for Event, not even an explicit nil
+### GetSite
+
+`func (o *OpeningExplorerMastersGame) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OpeningExplorerMastersGame) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OpeningExplorerMastersGame) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OpeningExplorerMastersGame) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
+
+### SetSiteNil
+
+`func (o *OpeningExplorerMastersGame) SetSiteNil(b bool)`
+
+ SetSiteNil sets the value for Site to be an explicit nil
+
+### UnsetSite
+`func (o *OpeningExplorerMastersGame) UnsetSite()`
+
+UnsetSite ensures that no value is present for Site, not even an explicit nil
+### GetRound
+
+`func (o *OpeningExplorerMastersGame) GetRound() string`
+
+GetRound returns the Round field if non-nil, zero value otherwise.
+
+### GetRoundOk
+
+`func (o *OpeningExplorerMastersGame) GetRoundOk() (*string, bool)`
+
+GetRoundOk returns a tuple with the Round field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRound
+
+`func (o *OpeningExplorerMastersGame) SetRound(v string)`
+
+SetRound sets Round field to given value.
+
+### HasRound
+
+`func (o *OpeningExplorerMastersGame) HasRound() bool`
+
+HasRound returns a boolean if a field has been set.
+
+### SetRoundNil
+
+`func (o *OpeningExplorerMastersGame) SetRoundNil(b bool)`
+
+ SetRoundNil sets the value for Round to be an explicit nil
+
+### UnsetRound
+`func (o *OpeningExplorerMastersGame) UnsetRound()`
+
+UnsetRound ensures that no value is present for Round, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

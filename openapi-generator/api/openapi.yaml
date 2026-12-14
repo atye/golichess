@@ -100,7 +100,7 @@ info:
     name: AGPL-3.0-or-later
     url: https://www.gnu.org/licenses/agpl-3.0.txt
   title: Lichess.org API reference
-  version: 2.0.186
+  version: 2.0.187
   x-logo:
     url: https://lichess.org/assets/logo/lichess-pad12.svg
 servers:
@@ -9968,113 +9968,6 @@ paths:
       summary: Test multiple OAuth tokens
       tags:
       - OAuth
-  /masters:
-    get:
-      description: |
-        **Endpoint: <https://explorer.lichess.org/masters>**
-
-        Example: `curl https://explorer.lichess.org/masters?play=d2d4,d7d5,c2c4,c7c6,c4d5`
-      operationId: openingExplorerMaster
-      parameters:
-      - description: X-FEN of the root position
-        example: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
-        explode: true
-        in: query
-        name: fen
-        required: false
-        schema:
-          type: string
-        style: form
-      - description: |
-          Comma separated sequence of legal moves in UCI notation.
-          Play additional moves starting from `fen`.
-          Required to find an opening name, if `fen` is not an exact match
-          for a named position.
-        example: "d2d4,d7d5,c2c4,c7c6,c4d5"
-        explode: true
-        in: query
-        name: play
-        required: false
-        schema:
-          default: ""
-          type: string
-        style: form
-      - description: |
-          Include only games from this month or later: `YYYY-MM`, or `YYYY`
-          for January of that year
-        explode: true
-        in: query
-        name: since
-        required: false
-        schema:
-          default: 1952-01
-          type: string
-        style: form
-      - description: |
-          Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
-          for December of that year
-        explode: true
-        in: query
-        name: until
-        required: false
-        schema:
-          default: 3000-12
-          type: string
-        style: form
-      - description: Number of most common moves to display
-        explode: true
-        in: query
-        name: moves
-        required: false
-        schema:
-          default: 12
-          type: integer
-        style: form
-      - description: Number of top games to display
-        explode: true
-        in: query
-        name: topGames
-        required: false
-        schema:
-          default: 15
-          maximum: 15
-          type: integer
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              examples:
-                default:
-                  $ref: "#/components/examples/openingExplorer-masters.json"
-              schema:
-                $ref: "#/components/schemas/OpeningExplorerMasters"
-          description: Opening statistics and game references for the position.
-          headers:
-            Access-Control-Allow-Origin:
-              explode: false
-              schema:
-                default: '''*'''
-                type: string
-              style: simple
-        "400":
-          content:
-            text/plain:
-              example: "bad request: illegal move e2e5: illegal uci move"
-              schema:
-                type: string
-          description: "Invalid parameters, position or moves."
-      security:
-      - OAuth2: []
-      servers:
-      - url: https://explorer.lichess.org
-      - url: "http://localhost:{port}"
-        variables:
-          port:
-            default: "9002"
-      summary: Masters database
-      tags:
-      - Opening Explorer
   /lichess:
     get:
       description: |
@@ -10257,6 +10150,163 @@ paths:
       summary: Lichess games
       tags:
       - Opening Explorer
+  /masters:
+    get:
+      description: |
+        **Endpoint: <https://explorer.lichess.org/masters>**
+
+        Example: `curl https://explorer.lichess.org/masters?play=d2d4,d7d5,c2c4,c7c6,c4d5`
+      operationId: openingExplorerMaster
+      parameters:
+      - description: X-FEN of the root position
+        example: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+        explode: true
+        in: query
+        name: fen
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: |
+          Comma separated sequence of legal moves in UCI notation.
+          Play additional moves starting from `fen`.
+          Required to find an opening name, if `fen` is not an exact match
+          for a named position.
+        example: "d2d4,d7d5,c2c4,c7c6,c4d5"
+        explode: true
+        in: query
+        name: play
+        required: false
+        schema:
+          default: ""
+          type: string
+        style: form
+      - description: |
+          Include only games from this month or later: `YYYY-MM`, or `YYYY`
+          for January of that year
+        explode: true
+        in: query
+        name: since
+        required: false
+        schema:
+          default: 1952-01
+          type: string
+        style: form
+      - description: |
+          Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+          for December of that year
+        explode: true
+        in: query
+        name: until
+        required: false
+        schema:
+          default: 3000-12
+          type: string
+        style: form
+      - description: Number of most common moves to display
+        explode: true
+        in: query
+        name: moves
+        required: false
+        schema:
+          default: 12
+          type: integer
+        style: form
+      - description: Number of top games to display
+        explode: true
+        in: query
+        name: topGames
+        required: false
+        schema:
+          default: 15
+          maximum: 15
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  $ref: "#/components/examples/openingExplorer-masters.json"
+              schema:
+                $ref: "#/components/schemas/OpeningExplorerMasters"
+          description: Opening statistics and game references for the position.
+          headers:
+            Access-Control-Allow-Origin:
+              explode: false
+              schema:
+                default: '''*'''
+                type: string
+              style: simple
+        "400":
+          content:
+            text/plain:
+              example: "bad request: illegal move e2e5: illegal uci move"
+              schema:
+                type: string
+          description: "Invalid parameters, position or moves."
+      security:
+      - OAuth2: []
+      servers:
+      - url: https://explorer.lichess.org
+      - url: "http://localhost:{port}"
+        variables:
+          port:
+            default: "9002"
+      summary: Masters database
+      tags:
+      - Opening Explorer
+  /masters/pgn/{gameId}:
+    get:
+      description: |
+        **Endpoint: `https://explorer.lichess.org/masters/pgn/{gameId}`**
+
+        Example: `curl https://explorer.lichess.org/masters/pgn/aAbqI4ey`
+      operationId: openingExplorerMasterGame
+      parameters:
+      - explode: false
+        in: path
+        name: gameId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/x-chess-pgn:
+              examples:
+                pgn:
+                  $ref: "#/components/examples/openingExplorer-otbMasterGame.pgn"
+              schema:
+                description: Game PGN
+                type: string
+          description: The PGN representation of the game.
+          headers:
+            Access-Control-Allow-Origin:
+              explode: false
+              schema:
+                default: '''*'''
+                type: string
+              style: simple
+        "404":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: There is no game with this id.
+      security:
+      - OAuth2: []
+      servers:
+      - url: https://explorer.lichess.org
+      - url: "http://localhost:{port}"
+        variables:
+          port:
+            default: "9002"
+      summary: OTB master game
+      tags:
+      - Opening Explorer
   /player:
     get:
       description: |
@@ -10435,32 +10485,190 @@ paths:
       summary: Player games
       tags:
       - Opening Explorer
-  /masters/pgn/{gameId}:
+  /broadcasts:
     get:
       description: |
-        **Endpoint: `https://explorer.lichess.org/masters/pgn/{gameId}`**
+        **Endpoint: <https://explorer.lichess.org/broadcasts>**
 
-        Example: `curl https://explorer.lichess.org/masters/pgn/aAbqI4ey`
-      operationId: openingExplorerMasterGame
+        > [!warning]
+        > Experimental: the database, parameters and responses may still change.
+
+        Over-the-board games relayed by [Lichess broadcasts](https://lichess.org/broadcast).
+
+        Speeds come from the free-form time controls of the broadcasts, where
+        they can be determined (games without a known speed are only included
+        when not filtering by speed). Ratings are those of the broadcasts,
+        mostly FIDE ratings.
+
+        With `player` and `color`, only the games of the player with that FIDE
+        id and color are included. Moves then have the average rating of the
+        opponents and the performance of the player instead of the average
+        rating of the movers, and `ratings` filters by the rating of the
+        opponents. Unrated opponents count as 1500.
+
+        Example: `curl https://explorer.lichess.org/broadcasts?speeds=classical&ratings=2500&play=e2e4,c7c5`
+      operationId: openingExplorerBroadcasts
       parameters:
-      - explode: false
-        in: path
-        name: gameId
-        required: true
+      - description: Variant
+        explode: true
+        in: query
+        name: variant
+        required: false
+        schema:
+          allOf:
+          - $ref: "#/components/schemas/VariantKey"
+          default: standard
+        style: form
+      - description: X-FEN or EPD of the root position
+        example: rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2
+        explode: true
+        in: query
+        name: fen
+        required: false
         schema:
           type: string
-        style: simple
+        style: form
+      - description: |
+          Comma separated sequence of legal moves in UCI notation.
+          Play additional moves starting from `fen`.
+          Required to find an opening name, if `fen` is not an exact match
+          for a named position.
+        example: "d2d4,d7d5,c2c4,c7c6,c4d5"
+        explode: true
+        in: query
+        name: play
+        required: false
+        schema:
+          default: ""
+          type: string
+        style: form
+      - description: "FIDE id of a player, to include only their games (with `color`)"
+        example: 1503014
+        explode: true
+        in: query
+        name: player
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+        style: form
+      - description: Color of `player` in the games to include (with `player`)
+        explode: true
+        in: query
+        name: color
+        required: false
+        schema:
+          enum:
+          - white
+          - black
+          type: string
+        style: form
+      - description: Comma separated list of game speeds to filter by
+        explode: true
+        in: query
+        name: speeds
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/Speed"
+          type: array
+          default: null
+        style: form
+      - description: |
+          Comma separated list of ratings groups to filter by.
+          Each group ranges from its value to the next higher
+          group in the enum (`0` from 0 to 999, `1000` from 1000 to 1199,
+          ..., `2500` from 2500 to any rating above).
+        explode: true
+        in: query
+        name: ratings
+        required: false
+        schema:
+          items:
+            enum:
+            - 0
+            - 1000
+            - 1200
+            - 1400
+            - 1600
+            - 1800
+            - 2000
+            - 2200
+            - 2500
+            type: integer
+          type: array
+          default: null
+        style: form
+      - description: |
+          Include only games from this month or later: `YYYY-MM`, or `YYYY`
+          for January of that year
+        explode: true
+        in: query
+        name: since
+        required: false
+        schema:
+          default: 1952-01
+          type: string
+        style: form
+      - description: |
+          Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+          for December of that year
+        explode: true
+        in: query
+        name: until
+        required: false
+        schema:
+          default: 3000-12
+          type: string
+        style: form
+      - description: Number of most common moves to display
+        explode: true
+        in: query
+        name: moves
+        required: false
+        schema:
+          default: 12
+          type: integer
+        style: form
+      - description: Maximum number of top games to display.
+        explode: true
+        in: query
+        name: topGames
+        required: false
+        schema:
+          default: 4
+          maximum: 4
+          type: integer
+        style: form
+      - description: Maximum number of recent games to display.
+        explode: true
+        in: query
+        name: recentGames
+        required: false
+        schema:
+          default: 4
+          maximum: 4
+          type: integer
+        style: form
+      - description: Optionally retrieve history
+        explode: true
+        in: query
+        name: history
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
       responses:
         "200":
           content:
-            application/x-chess-pgn:
+            application/json:
               examples:
-                pgn:
-                  $ref: "#/components/examples/openingExplorer-otbMasterGame.pgn"
+                default:
+                  $ref: "#/components/examples/openingExplorer-broadcasts.json"
               schema:
-                description: Game PGN
-                type: string
-          description: The PGN representation of the game.
+                $ref: "#/components/schemas/OpeningExplorerBroadcasts"
+          description: Opening statistics and game references for the position.
           headers:
             Access-Control-Allow-Origin:
               explode: false
@@ -10468,12 +10676,13 @@ paths:
                 default: '''*'''
                 type: string
               style: simple
-        "404":
+        "400":
           content:
             text/plain:
+              example: "bad request: illegal move e2e5: illegal uci move"
               schema:
                 type: string
-          description: There is no game with this id.
+          description: "Invalid parameters, position or moves."
       security:
       - OAuth2: []
       servers:
@@ -10482,7 +10691,7 @@ paths:
         variables:
           port:
             default: "9002"
-      summary: OTB master game
+      summary: Broadcast games (experimental)
       tags:
       - Opening Explorer
   /standard:
@@ -31844,203 +32053,6 @@ components:
         lip_jose:
           userId: jose
           scopes: "preference:read,preference:write,email:read,challenge:read,challenge:write,challenge:bulk,study:read,study:write,tournament:read,tournament:write,racer:write,puzzle:read,puzzle:write,team:read,team:write,team:lead,follow:read,follow:write,msg:write,note:write,board:play,bot:play,engine:read,engine:write,web:mod"
-    openingExplorer-masters.json:
-      value:
-        white: 1927
-        draws: 5215
-        black: 1469
-        moves:
-        - uci: c6d5
-          san: cxd5
-          averageRating: 2412
-          white: 1927
-          draws: 5215
-          black: 1468
-        - uci: g8f6
-          san: Nf6
-          averageRating: 2515
-          white: 0
-          draws: 0
-          black: 1
-          game:
-            id: 1EErB5jc
-            winner: black
-            black:
-              name: "Dobrov, Vladimir"
-              rating: 2515
-            white:
-              name: "Drozdovskij, Yuri"
-              rating: 2509
-            year: 2006
-            month: 2006-01
-          opening:
-            eco: D06
-            name: "Queen's Gambit Declined: Marshall Defense, Tan Gambit"
-        topGames:
-        - uci: c6d5
-          id: kN6d9l2i
-          winner: black
-          black:
-            name: "Anand, V."
-            rating: 2785
-          white:
-            name: "Carlsen, M."
-            rating: 2881
-          year: 2014
-          month: 2014-06
-        - uci: c6d5
-          id: qeYPJL2y
-          winner: white
-          black:
-            name: "Carlsen, M."
-            rating: 2843
-          white:
-            name: "So, W."
-            rating: 2778
-          year: 2018
-          month: 2018-06
-        - uci: c6d5
-          id: VpWYyv3g
-          black:
-            name: "Carlsen, M.."
-            rating: 2847
-          white:
-            name: "So, W.."
-            rating: 2770
-          year: 2021
-          month: 2021-03
-        - uci: c6d5
-          id: nlh6QPSg
-          winner: white
-          black:
-            name: "Vachier Lagrave, Maxime"
-            rating: 2778
-          white:
-            name: "Caruana, Fabiano"
-            rating: 2835
-          year: 2020
-          month: 2020-06
-        - uci: c6d5
-          id: IYy7abvG
-          winner: black
-          black:
-            name: "Caruana, Fabiano"
-            rating: 2835
-          white:
-            name: "So, Wesley"
-            rating: 2770
-          year: 2020
-          month: 2020-06
-        - uci: c6d5
-          id: sKEBcLbM
-          black:
-            name: "Carlsen, M."
-            rating: 2832
-          white:
-            name: "Grischuk, A."
-            rating: 2761
-          year: 2017
-          month: 2017-06
-        - uci: c6d5
-          id: ambcPQzJ
-          winner: white
-          black:
-            name: "Nakamura, Hikaru"
-            rating: 2775
-          white:
-            name: "Aronian, Levon"
-            rating: 2813
-          year: 2013
-          month: 2013-05
-        - uci: c6d5
-          id: 7x23lu2J
-          winner: black
-          black:
-            name: "Karjakin, Sergey"
-            rating: 2771
-          white:
-            name: "Aronian, L."
-            rating: 2815
-          year: 2014
-          month: 2014-06
-        - uci: c6d5
-          id: FLar3fv2
-          winner: white
-          black:
-            name: "Duda, Jan Krzysztof"
-            rating: 2757
-          white:
-            name: "Caruana, Fabiano"
-            rating: 2828
-          year: 2020
-          month: 2020-10
-        - uci: c6d5
-          id: mOtWn31m
-          winner: black
-          black:
-            name: "Nakamura, Hi"
-            rating: 2804
-          white:
-            name: "Caruana, F."
-            rating: 2776
-          year: 2025
-          month: 2025-05
-        - uci: c6d5
-          id: 2O6imBL4
-          winner: black
-          black:
-            name: "Aronian, L."
-            rating: 2764
-          white:
-            name: "Mamedyarov, S."
-            rating: 2808
-          year: 2018
-          month: 2018-06
-        - uci: c6d5
-          id: 4DG6brd6
-          black:
-            name: "Caruana, Fabiano"
-            rating: 2835
-          white:
-            name: "Nakamura, Hikaru"
-            rating: 2736
-          year: 2020
-          month: 2020-05
-        - uci: c6d5
-          id: LNwpnUi7
-          black:
-            name: "Vachier Lagrave, M."
-            rating: 2779
-          white:
-            name: "Nakamura, Hi"
-            rating: 2777
-          year: 2018
-          month: 2018-10
-        - uci: c6d5
-          id: f7QMeZlL
-          winner: black
-          black:
-            name: "Carlsen, M."
-            rating: 2840
-          white:
-            name: "Vallejo Pons, F."
-            rating: 2711
-          year: 2016
-          month: 2016-12
-        - uci: c6d5
-          id: vZzIG6Vo
-          winner: white
-          black:
-            name: "Nakamura, Hikaru"
-            rating: 2774
-          white:
-            name: "Ivanchuk, Vassily"
-            rating: 2776
-          year: 2011
-          month: 2011-06
-        opening:
-          eco: D10
-          name: "Slav Defense: Exchange Variation"
     openingExplorer-lichess.json:
       value:
         white: 5061745
@@ -32125,6 +32137,7 @@ components:
         recentGames:
         - uci: c6d5
           id: PFRcQXaV
+          url: /game/PFRcQXaV
           winner: white
           speed: bullet
           mode: rated
@@ -32138,6 +32151,7 @@ components:
           month: 2026-01
         - uci: c6d5
           id: 1Eu0KMO6
+          url: /game/1Eu0KMO6
           winner: white
           speed: blitz
           mode: rated
@@ -32151,6 +32165,7 @@ components:
           month: 2026-01
         - uci: c6d5
           id: Oykwl4gi
+          url: /game/Oykwl4gi
           winner: white
           speed: blitz
           mode: rated
@@ -32164,6 +32179,7 @@ components:
           month: 2026-01
         - uci: c6d5
           id: ayG0PtAu
+          url: /game/ayG0PtAu
           winner: black
           speed: bullet
           mode: rated
@@ -32178,6 +32194,7 @@ components:
         topGames:
         - uci: g8f6
           id: EqJcFS1j
+          url: /game/EqJcFS1j
           winner: white
           speed: ultraBullet
           mode: rated
@@ -32191,6 +32208,7 @@ components:
           month: 2018-04
         - uci: c6d5
           id: Z8bSC15J
+          url: /game/Z8bSC15J
           winner: black
           speed: rapid
           mode: rated
@@ -32204,6 +32222,7 @@ components:
           month: 2025-07
         - uci: c6d5
           id: IGCORYDn
+          url: /game/IGCORYDn
           speed: rapid
           mode: rated
           black:
@@ -32217,6 +32236,232 @@ components:
         opening:
           eco: D10
           name: "Slav Defense: Exchange Variation"
+    openingExplorer-masters.json:
+      value:
+        white: 1927
+        draws: 5215
+        black: 1469
+        moves:
+        - uci: c6d5
+          san: cxd5
+          averageRating: 2412
+          white: 1927
+          draws: 5215
+          black: 1468
+        - uci: g8f6
+          san: Nf6
+          averageRating: 2515
+          white: 0
+          draws: 0
+          black: 1
+          game:
+            id: 1EErB5jc
+            url: /import/master/1EErB5jc/white
+            winner: black
+            black:
+              name: "Dobrov, Vladimir"
+              rating: 2515
+            white:
+              name: "Drozdovskij, Yuri"
+              rating: 2509
+            year: 2006
+            month: 2006-01
+          opening:
+            eco: D06
+            name: "Queen's Gambit Declined: Marshall Defense, Tan Gambit"
+        topGames:
+        - uci: c6d5
+          id: kN6d9l2i
+          url: /import/master/kN6d9l2i/white
+          winner: black
+          black:
+            name: "Anand, V."
+            rating: 2785
+          white:
+            name: "Carlsen, M."
+            rating: 2881
+          year: 2014
+          month: 2014-06
+        - uci: c6d5
+          id: qeYPJL2y
+          url: /import/master/qeYPJL2y/white
+          winner: white
+          black:
+            name: "Carlsen, M."
+            rating: 2843
+          white:
+            name: "So, W."
+            rating: 2778
+          year: 2018
+          month: 2018-06
+        - uci: c6d5
+          id: VpWYyv3g
+          url: /import/master/VpWYyv3g/white
+          black:
+            name: "Carlsen, M.."
+            rating: 2847
+          white:
+            name: "So, W.."
+            rating: 2770
+          year: 2021
+          month: 2021-03
+        - uci: c6d5
+          id: nlh6QPSg
+          url: /import/master/nlh6QPSg/white
+          winner: white
+          black:
+            name: "Vachier Lagrave, Maxime"
+            rating: 2778
+          white:
+            name: "Caruana, Fabiano"
+            rating: 2835
+          year: 2020
+          month: 2020-06
+        - uci: c6d5
+          id: IYy7abvG
+          url: /import/master/IYy7abvG/white
+          winner: black
+          black:
+            name: "Caruana, Fabiano"
+            rating: 2835
+          white:
+            name: "So, Wesley"
+            rating: 2770
+          year: 2020
+          month: 2020-06
+        - uci: c6d5
+          id: sKEBcLbM
+          url: /import/master/sKEBcLbM/white
+          black:
+            name: "Carlsen, M."
+            rating: 2832
+          white:
+            name: "Grischuk, A."
+            rating: 2761
+          year: 2017
+          month: 2017-06
+        - uci: c6d5
+          id: ambcPQzJ
+          url: /import/master/ambcPQzJ/white
+          winner: white
+          black:
+            name: "Nakamura, Hikaru"
+            rating: 2775
+          white:
+            name: "Aronian, Levon"
+            rating: 2813
+          year: 2013
+          month: 2013-05
+        - uci: c6d5
+          id: 7x23lu2J
+          url: /import/master/7x23lu2J/white
+          winner: black
+          black:
+            name: "Karjakin, Sergey"
+            rating: 2771
+          white:
+            name: "Aronian, L."
+            rating: 2815
+          year: 2014
+          month: 2014-06
+        - uci: c6d5
+          id: FLar3fv2
+          url: /import/master/FLar3fv2/white
+          winner: white
+          black:
+            name: "Duda, Jan Krzysztof"
+            rating: 2757
+          white:
+            name: "Caruana, Fabiano"
+            rating: 2828
+          year: 2020
+          month: 2020-10
+        - uci: c6d5
+          id: mOtWn31m
+          url: /import/master/mOtWn31m/white
+          winner: black
+          black:
+            name: "Nakamura, Hi"
+            rating: 2804
+          white:
+            name: "Caruana, F."
+            rating: 2776
+          year: 2025
+          month: 2025-05
+        - uci: c6d5
+          id: 2O6imBL4
+          url: /import/master/2O6imBL4/white
+          winner: black
+          black:
+            name: "Aronian, L."
+            rating: 2764
+          white:
+            name: "Mamedyarov, S."
+            rating: 2808
+          year: 2018
+          month: 2018-06
+        - uci: c6d5
+          id: 4DG6brd6
+          url: /import/master/4DG6brd6/white
+          black:
+            name: "Caruana, Fabiano"
+            rating: 2835
+          white:
+            name: "Nakamura, Hikaru"
+            rating: 2736
+          year: 2020
+          month: 2020-05
+        - uci: c6d5
+          id: LNwpnUi7
+          url: /import/master/LNwpnUi7/white
+          black:
+            name: "Vachier Lagrave, M."
+            rating: 2779
+          white:
+            name: "Nakamura, Hi"
+            rating: 2777
+          year: 2018
+          month: 2018-10
+        - uci: c6d5
+          id: f7QMeZlL
+          url: /import/master/f7QMeZlL/white
+          winner: black
+          black:
+            name: "Carlsen, M."
+            rating: 2840
+          white:
+            name: "Vallejo Pons, F."
+            rating: 2711
+          year: 2016
+          month: 2016-12
+        - uci: c6d5
+          id: vZzIG6Vo
+          url: /import/master/vZzIG6Vo/white
+          winner: white
+          black:
+            name: "Nakamura, Hikaru"
+            rating: 2774
+          white:
+            name: "Ivanchuk, Vassily"
+            rating: 2776
+          year: 2011
+          month: 2011-06
+        opening:
+          eco: D10
+          name: "Slav Defense: Exchange Variation"
+    openingExplorer-otbMasterGame.pgn:
+      value: |
+        [Event "Wch Blitz"]
+        [Site "Astana"]
+        [Date "2012.07.10"]
+        [Round "23"]
+        [White "Carlsen, Magnus"]
+        [Black "Chadaev, Nikolay"]
+        [Result "1-0"]
+        [WhiteElo "2837"]
+        [BlackElo "2580"]
+
+        1. e4 e5 2. f4 d5 3. exd5 exf4 4. Nf3 Nf6 5. c4 c6 6. d4 cxd5 7. c5 Nc6 8. Bb5 Be7 9. O-O O-O 10. Bxf4 Bg4 11. Nc3 Ne4 12. Qd3 Bf5 13. Qe3 Bf6 14. Bxc6 bxc6 15. Ne5 Bxe5 16. Bxe5 Bg6 17. Nxe4 Bxe4 18. Qg3 f6 19. Bd6 Re8 20. b4 Bg6 21. a4 a6 22. h4 Qd7 23. h5 Bxh5 24. Rxf6 Qg4 25. Qxg4 Bxg4 26. Rf4 Bh5 27. Raf1 h6 28. Be5 Ra7 29. b5 axb5 30. axb5 cxb5 31. c6 Raa8 32. c7 Kh7 33. Rb1 Be2 34. Rf7 Rg8 35. Re7 Bc4 36. Kh2 Rae8 37. Rd7 Ra8 38. Rb2 Raf8 39. g4 Ra8 40. Rf2 b4 41. Rff7 h5 42. Rxg7+ Rxg7 43. Rxg7+ 1-0
     openingExplorer-player.json:
       value:
         white: 366
@@ -32269,6 +32514,7 @@ components:
           black: 1
           game:
             id: 9vA24xBn
+            url: /game/9vA24xBn
             winner: black
             speed: bullet
             mode: rated
@@ -32289,6 +32535,7 @@ components:
           black: 0
           game:
             id: zyI4GGKv
+            url: /game/zyI4GGKv
             winner: white
             speed: bullet
             mode: rated
@@ -32303,6 +32550,7 @@ components:
         recentGames:
         - uci: c2c4
           id: ycZbWQZO
+          url: /game/ycZbWQZO
           winner: white
           speed: bullet
           mode: rated
@@ -32318,19 +32566,157 @@ components:
           eco: D00
           name: Queen's Pawn Game
         queuePosition: 178
-    openingExplorer-otbMasterGame.pgn:
-      value: |
-        [Event "Wch Blitz"]
-        [Site "Astana"]
-        [Date "2012.07.10"]
-        [Round "23"]
-        [White "Carlsen, Magnus"]
-        [Black "Chadaev, Nikolay"]
-        [Result "1-0"]
-        [WhiteElo "2837"]
-        [BlackElo "2580"]
-
-        1. e4 e5 2. f4 d5 3. exd5 exf4 4. Nf3 Nf6 5. c4 c6 6. d4 cxd5 7. c5 Nc6 8. Bb5 Be7 9. O-O O-O 10. Bxf4 Bg4 11. Nc3 Ne4 12. Qd3 Bf5 13. Qe3 Bf6 14. Bxc6 bxc6 15. Ne5 Bxe5 16. Bxe5 Bg6 17. Nxe4 Bxe4 18. Qg3 f6 19. Bd6 Re8 20. b4 Bg6 21. a4 a6 22. h4 Qd7 23. h5 Bxh5 24. Rxf6 Qg4 25. Qxg4 Bxg4 26. Rf4 Bh5 27. Raf1 h6 28. Be5 Ra7 29. b5 axb5 30. axb5 cxb5 31. c6 Raa8 32. c7 Kh7 33. Rb1 Be2 34. Rf7 Rg8 35. Re7 Bc4 36. Kh2 Rae8 37. Rd7 Ra8 38. Rb2 Raf8 39. g4 Ra8 40. Rf2 b4 41. Rff7 h5 42. Rxg7+ Rxg7 43. Rxg7+ 1-0
+    openingExplorer-broadcasts.json:
+      value:
+        white: 1
+        draws: 2
+        black: 3
+        moves:
+        - uci: g5h4
+          san: Bh4
+          averageRating: 2098
+          white: 1
+          draws: 1
+          black: 3
+        - uci: g5f6
+          san: Bxf6
+          averageRating: 2115
+          white: 0
+          draws: 1
+          black: 0
+          game:
+            url: https://lichess.org/broadcast/druzynowe-mistrzostwa-polski-ii-liga-2026-mecze-1-11/round-9/Mb7voO3g/gec4fwIz
+            black:
+              name: "Rosicki, Marcin"
+              fideId: 1127071
+              rating: 2041
+            white:
+              name: "Korbal, Arkadiusz"
+              fideId: 1133837
+              rating: 2115
+            year: 2026
+            month: 2026-09
+            event: II Liga 2026
+            site: https://lichess.org/broadcast/druzynowe-mistrzostwa-polski-ii-liga-2026-mecze-1-11/round-9/Mb7voO3g/gec4fwIz
+            round: "9.16"
+            broadcastName: DRUŻYNOWE MISTRZOSTWA POLSKI II LIGA 2026 - Mecze 1 - 11
+        recentGames:
+        - uci: g5h4
+          url: https://lichess.org/broadcast/juegos-universitarios-distritales-ascun-nodo-bogota-blitz-sept2026-open/round-1/32iH4PB6/jVt5dgve
+          winner: black
+          speed: blitz
+          black:
+            name: "Burgos Munoz, Harold Andres"
+            fideId: 4497660
+            rating: 1921
+          white:
+            name: "Garnica Hincapie, Diego Felipe"
+            fideId: 144468822
+          year: 2026
+          month: 2026-09
+          event: "Round 1: Garnica Hincapie, Diego Felipe - Burgos Munoz, Harold Andres"
+          site: https://lichess.org/broadcast/juegos-universitarios-distritales-ascun-nodo-bogota-blitz-sept2026-open/round-1/32iH4PB6/jVt5dgve
+          round: "1.6"
+          broadcastName: Juegos Universitarios Distritales ASCUN NODO BOGOTA Blitz
+            Sept2026 | Open
+        - uci: g5h4
+          url: https://lichess.org/broadcast/swiss-youth-individual-championship-2026-1st-qualification-u14/round-3/p4HkXNdR/AXTZd58L
+          winner: white
+          black:
+            name: "Kaiser, Juan Zenon"
+            fideId: 1376330
+            rating: 1676
+          white:
+            name: "Phung, Felix"
+            fideId: 1359274
+            rating: 1919
+          year: 2026
+          month: 2026-09
+          event: "Round 3: Phung, Felix - Kaiser, Juan Zenon"
+          site: https://lichess.org/broadcast/swiss-youth-individual-championship-2026-1st-qualification-u14/round-3/p4HkXNdR/AXTZd58L
+          round: "3.2"
+          broadcastName: Swiss Youth Individual Championship 2026 | 1st Qualification
+            | U14
+        topGames:
+        - uci: g5h4
+          url: https://lichess.org/broadcast/1st-berjaya-global-chess-open-2026-masters/round-5/5GT2hWqT/8tX26WTk
+          speed: classical
+          black:
+            title: GM
+            name: "Gupta, Abhijeet"
+            fideId: 5010608
+            rating: 2544
+          white:
+            title: GM
+            name: "Iniyan, Pa"
+            fideId: 25002767
+            rating: 2591
+          year: 2026
+          month: 2026-09
+          event: 1st Berjaya Global Chess Open 2026 - Masters
+          site: "Berjaya Waterfront Hote, Johor Bahru, Malaysia"
+          round: "5.1"
+          broadcastName: 1st Berjaya Global Chess Open 2026 - Masters
+        - uci: g5h4
+          url: https://lichess.org/broadcast/21st-malaysian-chess-festival-2026-dato-arthur-tan-merdeka-open/round-1/xsitVpvM/tgHTWafb
+          winner: black
+          speed: classical
+          black:
+            title: GM
+            name: "Iniyan, Pa"
+            fideId: 25002767
+            rating: 2591
+          white:
+            title: FM
+            name: "Munkhbayar, Gijir"
+            fideId: 4901584
+            rating: 2119
+          year: 2026
+          month: 2026-09
+          event: "Round 1: Munkhbayar, Gijir - Iniyan, Pa"
+          site: https://lichess.org/broadcast/21st-malaysian-chess-festival-2026-dato-arthur-tan-merdeka-open/round-1/xsitVpvM/tgHTWafb
+          round: "1.1"
+          broadcastName: 21st Malaysian Chess Festival 2026 - Dato Arthur Tan Merdeka
+            Open
+        - uci: g5h4
+          url: https://lichess.org/broadcast/polish-team-championship-2026-division-1-druzynowe-mistrzostwa-polski-i-liga/round-4/eg2KQqyO/LUjWBV1i
+          winner: black
+          black:
+            title: FM
+            name: "Diachek, Andrii"
+            fideId: 34106499
+            rating: 2294
+          white:
+            title: IM
+            name: "Zylka, Stanislaw"
+            fideId: 1189654
+            rating: 2360
+          year: 2026
+          month: 2026-09
+          event: DMP I Liga
+          site: https://lichess.org/broadcast/polish-team-championship-2026-division-1-druzynowe-mistrzostwa-polski-i-liga/round-4/eg2KQqyO/LUjWBV1i
+          round: "4.9"
+          broadcastName: Polish Team Championship 2026 Division 1 (Drużynowe Mistrzostwa
+            Polski - I Liga)
+        - uci: g5f6
+          url: https://lichess.org/broadcast/druzynowe-mistrzostwa-polski-ii-liga-2026-mecze-1-11/round-9/Mb7voO3g/gec4fwIz
+          black:
+            name: "Rosicki, Marcin"
+            fideId: 1127071
+            rating: 2041
+          white:
+            name: "Korbal, Arkadiusz"
+            fideId: 1133837
+            rating: 2115
+          year: 2026
+          month: 2026-09
+          event: II Liga 2026
+          site: https://lichess.org/broadcast/druzynowe-mistrzostwa-polski-ii-liga-2026-mecze-1-11/round-9/Mb7voO3g/gec4fwIz
+          round: "9.16"
+          broadcastName: DRUŻYNOWE MISTRZOSTWA POLSKI II LIGA 2026 - Mecze 1 - 11
+        opening:
+          eco: A45
+          name: Indian Defense
     tablebase-lookupStandard.json:
       value:
         checkmate: false
@@ -41599,112 +41985,12 @@ components:
       required:
       - name
       - rating
-    OpeningExplorerMastersGame:
-      properties:
-        id:
-          type: string
-        winner:
-          allOf:
-          - $ref: "#/components/schemas/GameColor"
-          nullable: true
-        white:
-          $ref: "#/components/schemas/OpeningExplorerGamePlayer"
-        black:
-          $ref: "#/components/schemas/OpeningExplorerGamePlayer"
-        year:
-          type: integer
-        month:
-          description: "Month of the game, if known"
-          nullable: true
-          type: string
-      required:
-      - black
-      - id
-      - month
-      - white
-      - winner
-      - year
-    OpeningExplorerMasters:
-      example:
-        opening: ""
-        white: 0
-        draws: 6
-        black: 1
-        moves:
-        - uci: uci
-          san: san
-          averageRating: 5
-          white: 5
-          draws: 2
-          black: 7
-          game: ""
-          opening: ""
-        - uci: uci
-          san: san
-          averageRating: 5
-          white: 5
-          draws: 2
-          black: 7
-          game: ""
-          opening: ""
-        topGames:
-        - uci: uci
-          id: id
-          winner: ""
-          white:
-            name: name
-            title: title
-            rating: 9
-          black:
-            name: name
-            title: title
-            rating: 9
-          year: 3
-          month: month
-        - uci: uci
-          id: id
-          winner: ""
-          white:
-            name: name
-            title: title
-            rating: 9
-          black:
-            name: name
-            title: title
-            rating: 9
-          year: 3
-          month: month
-      properties:
-        opening:
-          allOf:
-          - $ref: "#/components/schemas/OpeningExplorerOpening"
-          nullable: true
-        white:
-          type: integer
-        draws:
-          type: integer
-        black:
-          type: integer
-        moves:
-          items:
-            $ref: "#/components/schemas/OpeningExplorerMasters_moves_inner"
-          type: array
-          default: null
-        topGames:
-          items:
-            $ref: "#/components/schemas/OpeningExplorerMasters_topGames_inner"
-          type: array
-          default: null
-      required:
-      - black
-      - draws
-      - moves
-      - opening
-      - topGames
-      - white
     OpeningExplorerLichessGame:
       properties:
         id:
+          type: string
+        url:
+          description: "Path of the game on lichess.org, `/game/{id}`"
           type: string
         winner:
           allOf:
@@ -41730,6 +42016,7 @@ components:
       - id
       - mode
       - month
+      - url
       - white
       - winner
       - year
@@ -41759,6 +42046,7 @@ components:
         topGames:
         - uci: uci
           id: id
+          url: url
           winner: ""
           speed: ultraBullet
           mode: rated
@@ -41770,10 +42058,11 @@ components:
             name: name
             title: title
             rating: 9
-          year: 9
+          year: 3
           month: month
         - uci: uci
           id: id
+          url: url
           winner: ""
           speed: ultraBullet
           mode: rated
@@ -41785,11 +42074,12 @@ components:
             name: name
             title: title
             rating: 9
-          year: 9
+          year: 3
           month: month
         recentGames:
         - uci: uci
           id: id
+          url: url
           winner: ""
           speed: ultraBullet
           mode: rated
@@ -41801,10 +42091,11 @@ components:
             name: name
             title: title
             rating: 9
-          year: 9
+          year: 3
           month: month
         - uci: uci
           id: id
+          url: url
           winner: ""
           speed: ultraBullet
           mode: rated
@@ -41816,17 +42107,17 @@ components:
             name: name
             title: title
             rating: 9
-          year: 9
+          year: 3
           month: month
         history:
         - month: month
-          white: 3
-          draws: 2
-          black: 4
+          white: 2
+          draws: 4
+          black: 7
         - month: month
-          white: 3
-          draws: 2
-          black: 4
+          white: 2
+          draws: 4
+          black: 7
       properties:
         opening:
           allOf:
@@ -41867,9 +42158,139 @@ components:
       - recentGames
       - topGames
       - white
+    OpeningExplorerMastersGame:
+      properties:
+        id:
+          type: string
+        url:
+          description: "Path of the game on lichess.org, `/import/master/{id}/white`"
+          type: string
+        winner:
+          allOf:
+          - $ref: "#/components/schemas/GameColor"
+          nullable: true
+        white:
+          $ref: "#/components/schemas/OpeningExplorerGamePlayer"
+        black:
+          $ref: "#/components/schemas/OpeningExplorerGamePlayer"
+        year:
+          type: integer
+        month:
+          description: "Month of the game, if known"
+          nullable: true
+          type: string
+        event:
+          description: "Event tag of the game, null if unknown"
+          nullable: true
+          type: string
+        site:
+          description: "Site tag of the game, null if unknown"
+          nullable: true
+          type: string
+        round:
+          description: "Round tag of the game, null if unknown"
+          nullable: true
+          type: string
+      required:
+      - black
+      - id
+      - month
+      - url
+      - white
+      - winner
+      - year
+    OpeningExplorerMasters:
+      example:
+        opening: ""
+        white: 0
+        draws: 6
+        black: 1
+        moves:
+        - uci: uci
+          san: san
+          averageRating: 5
+          white: 5
+          draws: 2
+          black: 7
+          game: ""
+          opening: ""
+        - uci: uci
+          san: san
+          averageRating: 5
+          white: 5
+          draws: 2
+          black: 7
+          game: ""
+          opening: ""
+        topGames:
+        - uci: uci
+          id: id
+          url: url
+          winner: ""
+          white:
+            name: name
+            title: title
+            rating: 9
+          black:
+            name: name
+            title: title
+            rating: 9
+          year: 9
+          month: month
+          event: event
+          site: site
+          round: round
+        - uci: uci
+          id: id
+          url: url
+          winner: ""
+          white:
+            name: name
+            title: title
+            rating: 9
+          black:
+            name: name
+            title: title
+            rating: 9
+          year: 9
+          month: month
+          event: event
+          site: site
+          round: round
+      properties:
+        opening:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerOpening"
+          nullable: true
+        white:
+          type: integer
+        draws:
+          type: integer
+        black:
+          type: integer
+        moves:
+          items:
+            $ref: "#/components/schemas/OpeningExplorerMasters_moves_inner"
+          type: array
+          default: null
+        topGames:
+          items:
+            $ref: "#/components/schemas/OpeningExplorerMasters_topGames_inner"
+          type: array
+          default: null
+      required:
+      - black
+      - draws
+      - moves
+      - opening
+      - topGames
+      - white
     OpeningExplorerPlayerGame:
       properties:
         id:
+          type: string
+        url:
+          description: "Path of the game on lichess.org, `/game/{id}`"
           type: string
         winner:
           allOf:
@@ -41896,6 +42317,7 @@ components:
       - mode
       - month
       - speed
+      - url
       - white
       - winner
       - year
@@ -41931,6 +42353,234 @@ components:
       - opening
       - queuePosition
       - recentGames
+      - white
+    OpeningExplorerBroadcastsGamePlayer:
+      example:
+        name: name
+        title: title
+        fideId: 2
+        rating: 4
+      properties:
+        name:
+          type: string
+        title:
+          description: "Title of the player, if any"
+          type: string
+        fideId:
+          description: "FIDE id of the player, if known"
+          type: integer
+        rating:
+          description: "Rating of the player, if known (mostly FIDE ratings)"
+          nullable: true
+          type: integer
+      required:
+      - name
+      - rating
+    OpeningExplorerBroadcastsGame:
+      properties:
+        url:
+          type: string
+        winner:
+          allOf:
+          - $ref: "#/components/schemas/GameColor"
+          nullable: true
+        speed:
+          allOf:
+          - $ref: "#/components/schemas/Speed"
+          description: "Speed, if it could be determined from the broadcast"
+        white:
+          $ref: "#/components/schemas/OpeningExplorerBroadcastsGamePlayer"
+        black:
+          $ref: "#/components/schemas/OpeningExplorerBroadcastsGamePlayer"
+        year:
+          type: integer
+        month:
+          description: "Month of the game, if known"
+          nullable: true
+          type: string
+        event:
+          description: "Event tag of the game, null if unknown"
+          nullable: true
+          type: string
+        site:
+          description: "Site tag of the game, null if unknown"
+          nullable: true
+          type: string
+        round:
+          description: "Round tag of the game, null if unknown"
+          nullable: true
+          type: string
+        broadcastName:
+          description: Name of the broadcast
+          type: string
+      required:
+      - black
+      - broadcastName
+      - event
+      - month
+      - round
+      - site
+      - url
+      - white
+      - winner
+      - year
+    OpeningExplorerBroadcasts:
+      example:
+        opening: ""
+        white: 0
+        draws: 6
+        black: 1
+        moves:
+        - uci: uci
+          san: san
+          averageRating: 5
+          averageOpponentRating: 5
+          performance: 2
+          white: 7
+          draws: 9
+          black: 3
+          game: ""
+          opening: ""
+        - uci: uci
+          san: san
+          averageRating: 5
+          averageOpponentRating: 5
+          performance: 2
+          white: 7
+          draws: 9
+          black: 3
+          game: ""
+          opening: ""
+        topGames:
+        - uci: uci
+          url: url
+          winner: ""
+          speed: ""
+          white:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          black:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          year: 7
+          month: month
+          event: event
+          site: site
+          round: round
+          broadcastName: broadcastName
+        - uci: uci
+          url: url
+          winner: ""
+          speed: ""
+          white:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          black:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          year: 7
+          month: month
+          event: event
+          site: site
+          round: round
+          broadcastName: broadcastName
+        recentGames:
+        - uci: uci
+          url: url
+          winner: ""
+          speed: ""
+          white:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          black:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          year: 7
+          month: month
+          event: event
+          site: site
+          round: round
+          broadcastName: broadcastName
+        - uci: uci
+          url: url
+          winner: ""
+          speed: ""
+          white:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          black:
+            name: name
+            title: title
+            fideId: 2
+            rating: 4
+          year: 7
+          month: month
+          event: event
+          site: site
+          round: round
+          broadcastName: broadcastName
+        history:
+        - month: month
+          white: 2
+          draws: 4
+          black: 7
+        - month: month
+          white: 2
+          draws: 4
+          black: 7
+      properties:
+        opening:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerOpening"
+          nullable: true
+        white:
+          type: integer
+        draws:
+          type: integer
+        black:
+          type: integer
+        moves:
+          items:
+            $ref: "#/components/schemas/OpeningExplorerBroadcasts_moves_inner"
+          type: array
+          default: null
+        topGames:
+          items:
+            $ref: "#/components/schemas/OpeningExplorerBroadcasts_topGames_inner"
+          type: array
+          default: null
+        recentGames:
+          items:
+            $ref: "#/components/schemas/OpeningExplorerBroadcasts_topGames_inner"
+          type: array
+          default: null
+        history:
+          description: Only with `history=true`
+          items:
+            $ref: "#/components/schemas/OpeningExplorerLichess_history_inner"
+          type: array
+          default: null
+      required:
+      - black
+      - draws
+      - moves
+      - opening
+      - recentGames
+      - topGames
       - white
     TablebaseMove:
       example:
@@ -47967,68 +48617,6 @@ components:
         - nodes
         title: Search by nodes
       - $ref: "#/components/schemas/ExternalEngineWorkCommon"
-    OpeningExplorerMasters_moves_inner:
-      example:
-        uci: uci
-        san: san
-        averageRating: 5
-        white: 5
-        draws: 2
-        black: 7
-        game: ""
-        opening: ""
-      properties:
-        uci:
-          type: string
-        san:
-          type: string
-        averageRating:
-          type: integer
-        white:
-          type: integer
-        draws:
-          type: integer
-        black:
-          type: integer
-        game:
-          allOf:
-          - $ref: "#/components/schemas/OpeningExplorerMastersGame"
-          nullable: true
-        opening:
-          allOf:
-          - $ref: "#/components/schemas/OpeningExplorerOpening"
-          nullable: true
-      required:
-      - averageRating
-      - black
-      - draws
-      - game
-      - opening
-      - san
-      - uci
-      - white
-    OpeningExplorerMasters_topGames_inner:
-      allOf:
-      - properties:
-          uci:
-            type: string
-        required:
-        - uci
-      - $ref: "#/components/schemas/OpeningExplorerMastersGame"
-      example:
-        uci: uci
-        id: id
-        winner: ""
-        white:
-          name: name
-          title: title
-          rating: 9
-        black:
-          name: name
-          title: title
-          rating: 9
-        year: 3
-        month: month
     OpeningExplorerLichess_moves_inner:
       example:
         uci: uci
@@ -48080,6 +48668,7 @@ components:
       example:
         uci: uci
         id: id
+        url: url
         winner: ""
         speed: ultraBullet
         mode: rated
@@ -48091,14 +48680,14 @@ components:
           name: name
           title: title
           rating: 9
-        year: 9
+        year: 3
         month: month
     OpeningExplorerLichess_history_inner:
       example:
         month: month
-        white: 3
-        draws: 2
-        black: 4
+        white: 2
+        draws: 4
+        black: 7
       properties:
         month:
           type: string
@@ -48113,6 +48702,72 @@ components:
       - draws
       - month
       - white
+    OpeningExplorerMasters_moves_inner:
+      example:
+        uci: uci
+        san: san
+        averageRating: 5
+        white: 5
+        draws: 2
+        black: 7
+        game: ""
+        opening: ""
+      properties:
+        uci:
+          type: string
+        san:
+          type: string
+        averageRating:
+          type: integer
+        white:
+          type: integer
+        draws:
+          type: integer
+        black:
+          type: integer
+        game:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerMastersGame"
+          nullable: true
+        opening:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerOpening"
+          nullable: true
+      required:
+      - averageRating
+      - black
+      - draws
+      - game
+      - opening
+      - san
+      - uci
+      - white
+    OpeningExplorerMasters_topGames_inner:
+      allOf:
+      - properties:
+          uci:
+            type: string
+        required:
+        - uci
+      - $ref: "#/components/schemas/OpeningExplorerMastersGame"
+      example:
+        uci: uci
+        id: id
+        url: url
+        winner: ""
+        white:
+          name: name
+          title: title
+          rating: 9
+        black:
+          name: name
+          title: title
+          rating: 9
+        year: 9
+        month: month
+        event: event
+        site: site
+        round: round
     OpeningExplorerPlayer_moves_inner:
       properties:
         uci:
@@ -48155,6 +48810,84 @@ components:
         required:
         - uci
       - $ref: "#/components/schemas/OpeningExplorerPlayerGame"
+    OpeningExplorerBroadcasts_moves_inner:
+      example:
+        uci: uci
+        san: san
+        averageRating: 5
+        averageOpponentRating: 5
+        performance: 2
+        white: 7
+        draws: 9
+        black: 3
+        game: ""
+        opening: ""
+      properties:
+        uci:
+          type: string
+        san:
+          type: string
+        averageRating:
+          description: "Average rating of the players making the move, unless `player`\
+            \ is given"
+          type: integer
+        averageOpponentRating:
+          description: "Average rating of the opponents of `player`, if given"
+          type: integer
+        performance:
+          description: "Performance rating of `player`, if given"
+          type: integer
+        white:
+          type: integer
+        draws:
+          type: integer
+        black:
+          type: integer
+        game:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerBroadcastsGame"
+          nullable: true
+        opening:
+          allOf:
+          - $ref: "#/components/schemas/OpeningExplorerOpening"
+          nullable: true
+      required:
+      - black
+      - draws
+      - game
+      - opening
+      - san
+      - uci
+      - white
+    OpeningExplorerBroadcasts_topGames_inner:
+      allOf:
+      - properties:
+          uci:
+            type: string
+        required:
+        - uci
+      - $ref: "#/components/schemas/OpeningExplorerBroadcastsGame"
+      example:
+        uci: uci
+        url: url
+        winner: ""
+        speed: ""
+        white:
+          name: name
+          title: title
+          fideId: 2
+          rating: 4
+        black:
+          name: name
+          title: title
+          fideId: 2
+          rating: 4
+        year: 7
+        month: month
+        event: event
+        site: site
+        round: round
+        broadcastName: broadcastName
   securitySchemes:
     OAuth2:
       description: |

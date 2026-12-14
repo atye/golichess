@@ -221,6 +221,11 @@ docs/OAuthAPI.md
 docs/OAuthError.md
 docs/Ok.md
 docs/OpeningExplorerAPI.md
+docs/OpeningExplorerBroadcasts.md
+docs/OpeningExplorerBroadcastsGame.md
+docs/OpeningExplorerBroadcastsGamePlayer.md
+docs/OpeningExplorerBroadcastsMovesInner.md
+docs/OpeningExplorerBroadcastsTopGamesInner.md
 docs/OpeningExplorerGamePlayer.md
 docs/OpeningExplorerLichess.md
 docs/OpeningExplorerLichessGame.md
@@ -571,6 +576,11 @@ model_non_mate_variation.go
 model_not_found.go
 model_o_auth_error.go
 model_ok.go
+model_opening_explorer_broadcasts.go
+model_opening_explorer_broadcasts_game.go
+model_opening_explorer_broadcasts_game_player.go
+model_opening_explorer_broadcasts_moves_inner.go
+model_opening_explorer_broadcasts_top_games_inner.go
 model_opening_explorer_game_player.go
 model_opening_explorer_lichess.go
 model_opening_explorer_lichess_game.go

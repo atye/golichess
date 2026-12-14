@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
+**Url** | **string** | Path of the game on lichess.org, &#x60;/game/{id}&#x60; | 
 **Winner** | [**NullableGameColor**](GameColor.md) |  | 
 **Speed** | [**Speed**](Speed.md) |  | 
 **Mode** | **string** |  | 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewOpeningExplorerPlayerRecentGamesInner
 
-`func NewOpeningExplorerPlayerRecentGamesInner(id string, winner NullableGameColor, speed Speed, mode string, white OpeningExplorerGamePlayer, black OpeningExplorerGamePlayer, year int32, month string, uci string, ) *OpeningExplorerPlayerRecentGamesInner`
+`func NewOpeningExplorerPlayerRecentGamesInner(id string, url string, winner NullableGameColor, speed Speed, mode string, white OpeningExplorerGamePlayer, black OpeningExplorerGamePlayer, year int32, month string, uci string, ) *OpeningExplorerPlayerRecentGamesInner`
 
 NewOpeningExplorerPlayerRecentGamesInner instantiates a new OpeningExplorerPlayerRecentGamesInner object
 This constructor will assign default values to properties that have it defined,
@@ -51,6 +52,26 @@ and a boolean to check if the value has been set.
 `func (o *OpeningExplorerPlayerRecentGamesInner) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetUrl
+
+`func (o *OpeningExplorerPlayerRecentGamesInner) GetUrl() string`
+
+GetUrl returns the Url field if non-nil, zero value otherwise.
+
+### GetUrlOk
+
+`func (o *OpeningExplorerPlayerRecentGamesInner) GetUrlOk() (*string, bool)`
+
+GetUrlOk returns a tuple with the Url field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUrl
+
+`func (o *OpeningExplorerPlayerRecentGamesInner) SetUrl(v string)`
+
+SetUrl sets Url field to given value.
 
 
 ### GetWinner
