@@ -9,6 +9,7 @@ import (
 	i1d35e6070e0d971eb89dc0e64e807dc85a9c0fcb0946e9be1e5f875b12a5139d "github.com/atye/golichess/kiota/atomic"
 	i6a844f06ab6c0bf1b9657f212733ffb2b0205ed1a6ac1ac8640c72e761206fe8 "github.com/atye/golichess/kiota/bookmark"
 	ib0b67269e17cde938c693f458cc58f05318827c53f7004955b962a24080ad4a5 "github.com/atye/golichess/kiota/broadcast"
+	i28c5bf2bb569377497148c932f4684e3dd3d0d603a2693136b5a0db49e3cf651 "github.com/atye/golichess/kiota/broadcasts"
 	i48b0d1ebfc304b840ad15ce7b3aea6cf69f084567ec89e7e39458a9b8919b7d9 "github.com/atye/golichess/kiota/game"
 	i9ace3cdfa8297ea57186b70744ff7f3a27046fe652bb9f06a929efacc3361986 "github.com/atye/golichess/kiota/inbox"
 	i2499d04281e9247f1ff03ca5e57463c8c51c8a44eaf96bc211c4caaee9c04dfc "github.com/atye/golichess/kiota/lichess"
@@ -59,6 +60,12 @@ func (m *LichessClient) Bookmark() *i6a844f06ab6c0bf1b9657f212733ffb2b0205ed1a6a
 // returns a *BroadcastRequestBuilder when successful
 func (m *LichessClient) Broadcast() *ib0b67269e17cde938c693f458cc58f05318827c53f7004955b962a24080ad4a5.BroadcastRequestBuilder {
 	return ib0b67269e17cde938c693f458cc58f05318827c53f7004955b962a24080ad4a5.NewBroadcastRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Broadcasts the broadcasts property
+// returns a *BroadcastsRequestBuilder when successful
+func (m *LichessClient) Broadcasts() *i28c5bf2bb569377497148c932f4684e3dd3d0d603a2693136b5a0db49e3cf651.BroadcastsRequestBuilder {
+	return i28c5bf2bb569377497148c932f4684e3dd3d0d603a2693136b5a0db49e3cf651.NewBroadcastsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // NewLichessClient instantiates a new LichessClient and sets the default values.

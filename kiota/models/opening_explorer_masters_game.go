@@ -12,10 +12,18 @@ type OpeningExplorerMastersGame struct {
 	additionalData map[string]any
 	// The black property
 	black OpeningExplorerGamePlayerable
+	// Event tag of the game, null if unknown
+	event *string
 	// The id property
 	id *string
-	// The month property
+	// Month of the game, if known
 	month *string
+	// Round tag of the game, null if unknown
+	round *string
+	// Site tag of the game, null if unknown
+	site *string
+	// Path of the game on lichess.org, `/import/master/{id}/white`
+	url *string
 	// The white property
 	white OpeningExplorerGamePlayerable
 	// The winner property
@@ -49,6 +57,12 @@ func (m *OpeningExplorerMastersGame) GetBlack() OpeningExplorerGamePlayerable {
 	return m.black
 }
 
+// GetEvent gets the event property value. Event tag of the game, null if unknown
+// returns a *string when successful
+func (m *OpeningExplorerMastersGame) GetEvent() *string {
+	return m.event
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OpeningExplorerMastersGame) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -60,6 +74,16 @@ func (m *OpeningExplorerMastersGame) GetFieldDeserializers() map[string]func(i87
 		}
 		if val != nil {
 			m.SetBlack(val.(OpeningExplorerGamePlayerable))
+		}
+		return nil
+	}
+	res["event"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEvent(val)
 		}
 		return nil
 	}
@@ -80,6 +104,36 @@ func (m *OpeningExplorerMastersGame) GetFieldDeserializers() map[string]func(i87
 		}
 		if val != nil {
 			m.SetMonth(val)
+		}
+		return nil
+	}
+	res["round"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRound(val)
+		}
+		return nil
+	}
+	res["site"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSite(val)
+		}
+		return nil
+	}
+	res["url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUrl(val)
 		}
 		return nil
 	}
@@ -122,10 +176,28 @@ func (m *OpeningExplorerMastersGame) GetId() *string {
 	return m.id
 }
 
-// GetMonth gets the month property value. The month property
+// GetMonth gets the month property value. Month of the game, if known
 // returns a *string when successful
 func (m *OpeningExplorerMastersGame) GetMonth() *string {
 	return m.month
+}
+
+// GetRound gets the round property value. Round tag of the game, null if unknown
+// returns a *string when successful
+func (m *OpeningExplorerMastersGame) GetRound() *string {
+	return m.round
+}
+
+// GetSite gets the site property value. Site tag of the game, null if unknown
+// returns a *string when successful
+func (m *OpeningExplorerMastersGame) GetSite() *string {
+	return m.site
+}
+
+// GetUrl gets the url property value. Path of the game on lichess.org, `/import/master/{id}/white`
+// returns a *string when successful
+func (m *OpeningExplorerMastersGame) GetUrl() *string {
+	return m.url
 }
 
 // GetWhite gets the white property value. The white property
@@ -155,6 +227,12 @@ func (m *OpeningExplorerMastersGame) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	{
+		err := writer.WriteStringValue("event", m.GetEvent())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("id", m.GetId())
 		if err != nil {
 			return err
@@ -162,6 +240,24 @@ func (m *OpeningExplorerMastersGame) Serialize(writer i878a80d2330e89d26896388a3
 	}
 	{
 		err := writer.WriteStringValue("month", m.GetMonth())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("round", m.GetRound())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("site", m.GetSite())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("url", m.GetUrl())
 		if err != nil {
 			return err
 		}
@@ -204,14 +300,34 @@ func (m *OpeningExplorerMastersGame) SetBlack(value OpeningExplorerGamePlayerabl
 	m.black = value
 }
 
+// SetEvent sets the event property value. Event tag of the game, null if unknown
+func (m *OpeningExplorerMastersGame) SetEvent(value *string) {
+	m.event = value
+}
+
 // SetId sets the id property value. The id property
 func (m *OpeningExplorerMastersGame) SetId(value *string) {
 	m.id = value
 }
 
-// SetMonth sets the month property value. The month property
+// SetMonth sets the month property value. Month of the game, if known
 func (m *OpeningExplorerMastersGame) SetMonth(value *string) {
 	m.month = value
+}
+
+// SetRound sets the round property value. Round tag of the game, null if unknown
+func (m *OpeningExplorerMastersGame) SetRound(value *string) {
+	m.round = value
+}
+
+// SetSite sets the site property value. Site tag of the game, null if unknown
+func (m *OpeningExplorerMastersGame) SetSite(value *string) {
+	m.site = value
+}
+
+// SetUrl sets the url property value. Path of the game on lichess.org, `/import/master/{id}/white`
+func (m *OpeningExplorerMastersGame) SetUrl(value *string) {
+	m.url = value
 }
 
 // SetWhite sets the white property value. The white property
@@ -233,14 +349,22 @@ type OpeningExplorerMastersGameable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBlack() OpeningExplorerGamePlayerable
+	GetEvent() *string
 	GetId() *string
 	GetMonth() *string
+	GetRound() *string
+	GetSite() *string
+	GetUrl() *string
 	GetWhite() OpeningExplorerGamePlayerable
 	GetWinner() *GameColor
 	GetYear() *int32
 	SetBlack(value OpeningExplorerGamePlayerable)
+	SetEvent(value *string)
 	SetId(value *string)
 	SetMonth(value *string)
+	SetRound(value *string)
+	SetSite(value *string)
+	SetUrl(value *string)
 	SetWhite(value OpeningExplorerGamePlayerable)
 	SetWinner(value *GameColor)
 	SetYear(value *int32)

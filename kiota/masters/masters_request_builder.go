@@ -22,12 +22,12 @@ type MastersRequestBuilderGetQueryParameters struct {
 	Moves *int32 "uriparametername:\"moves\""
 	// Comma separated sequence of legal moves in UCI notation.Play additional moves starting from `fen`.Required to find an opening name, if `fen` is not an exact matchfor a named position.
 	Play *string "uriparametername:\"play\""
-	// Include only games from this year or later
-	Since *int32 "uriparametername:\"since\""
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`for January of that year
+	Since *string "uriparametername:\"since\""
 	// Number of top games to display
 	TopGames *int32 "uriparametername:\"topGames\""
-	// Include only games from this year or earlier
-	Until *int32 "uriparametername:\"until\""
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`for December of that year
+	Until *string "uriparametername:\"until\""
 }
 
 // MastersRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.

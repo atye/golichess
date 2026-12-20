@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9FAD6B4B42A9A4E204C2895DE05F4872AFDB3B0E3264C719F86DE46C2A5BA7F423B443B163C343AA98F91CFBCC242A9490F6DCBF4DF8CBA40B3D0A904A0B2C1B",
+  "descriptionHash": "F27B9D98C57B019DEFFEEABA96DDA891CC6F3C5CED8D8BDF1AADEF29A9165EBF8BDE0A00A54B742C6BBC3A3F16CAF5E9B8C3FC403D5F30AE6237203DC28070CB",
   "descriptionLocation": "../lichess-api-bundled.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.36.1",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "LichessClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "github.com/atye/golichess/kiota",

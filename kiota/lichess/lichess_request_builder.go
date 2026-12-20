@@ -28,7 +28,7 @@ type LichessRequestBuilderGetQueryParameters struct {
 	Ratings []int32 "uriparametername:\"ratings\""
 	// Maximum number of recent games to display.Due to the way banned users are handled internally, the response maycontain fewer games than expected.
 	RecentGames *int32 "uriparametername:\"recentGames\""
-	// Include only games from this month or later
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`for January of that year
 	Since *string "uriparametername:\"since\""
 	// Comma separated list of game speeds to filter by
 	// Deprecated: This property is deprecated, use SpeedsAsSpeed instead
@@ -37,7 +37,7 @@ type LichessRequestBuilderGetQueryParameters struct {
 	SpeedsAsSpeed []i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.Speed "uriparametername:\"speeds\""
 	// Maximum number of top games to display.Due to the way banned users are handled internally, the response maycontain fewer games than expected.
 	TopGames *int32 "uriparametername:\"topGames\""
-	// Include only games from this month or earlier
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`for December of that year
 	Until *string "uriparametername:\"until\""
 	// Variant
 	// Deprecated: This property is deprecated, use VariantAsVariantKey instead

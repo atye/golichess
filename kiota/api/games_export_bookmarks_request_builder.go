@@ -16,24 +16,24 @@ type GamesExportBookmarksRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// BookmarksGetResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-type BookmarksGetResponse struct {
+// GamesExportBookmarksGetResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+type GamesExportBookmarksGetResponse struct {
 	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 }
 
-// NewBookmarksGetResponse instantiates a new BookmarksGetResponse and sets the default values.
-func NewBookmarksGetResponse() *BookmarksGetResponse {
-	m := &BookmarksGetResponse{}
+// NewGamesExportBookmarksGetResponse instantiates a new GamesExportBookmarksGetResponse and sets the default values.
+func NewGamesExportBookmarksGetResponse() *GamesExportBookmarksGetResponse {
+	m := &GamesExportBookmarksGetResponse{}
 	return m
 }
 
-// CreateBookmarksGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateGamesExportBookmarksGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateBookmarksGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewBookmarksGetResponse()
+func CreateGamesExportBookmarksGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewGamesExportBookmarksGetResponse()
 	if parseNode != nil {
 	}
 	return result, nil
@@ -41,7 +41,7 @@ func CreateBookmarksGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *BookmarksGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *GamesExportBookmarksGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	if m.GetGameJson() != nil {
 		return m.GetGameJson().GetFieldDeserializers()
 	} else if m.GetGamePgn() != nil {
@@ -52,24 +52,24 @@ func (m *BookmarksGetResponse) GetFieldDeserializers() map[string]func(i878a80d2
 
 // GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 // returns a GameJsonable when successful
-func (m *BookmarksGetResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
+func (m *GamesExportBookmarksGetResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
 	return m.gameJson
 }
 
 // GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 // returns a GamePgnable when successful
-func (m *BookmarksGetResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
+func (m *GamesExportBookmarksGetResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
 	return m.gamePgn
 }
 
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *BookmarksGetResponse) GetIsComposedType() bool {
+func (m *GamesExportBookmarksGetResponse) GetIsComposedType() bool {
 	return true
 }
 
 // Serialize serializes information the current object
-func (m *BookmarksGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *GamesExportBookmarksGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetGameJson() != nil {
 		err := writer.WriteObjectValue("", m.GetGameJson())
 		if err != nil {
@@ -85,90 +85,12 @@ func (m *BookmarksGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-func (m *BookmarksGetResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
+func (m *GamesExportBookmarksGetResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
 	m.gameJson = value
 }
 
 // SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-func (m *BookmarksGetResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
-	m.gamePgn = value
-}
-
-// BookmarksResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-type BookmarksResponse struct {
-	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-}
-
-// NewBookmarksResponse instantiates a new BookmarksResponse and sets the default values.
-func NewBookmarksResponse() *BookmarksResponse {
-	m := &BookmarksResponse{}
-	return m
-}
-
-// CreateBookmarksResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateBookmarksResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewBookmarksResponse()
-	if parseNode != nil {
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *BookmarksResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	if m.GetGameJson() != nil {
-		return m.GetGameJson().GetFieldDeserializers()
-	} else if m.GetGamePgn() != nil {
-		return m.GetGamePgn().GetFieldDeserializers()
-	}
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-// returns a GameJsonable when successful
-func (m *BookmarksResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
-	return m.gameJson
-}
-
-// GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-// returns a GamePgnable when successful
-func (m *BookmarksResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
-	return m.gamePgn
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *BookmarksResponse) GetIsComposedType() bool {
-	return true
-}
-
-// Serialize serializes information the current object
-func (m *BookmarksResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetGameJson() != nil {
-		err := writer.WriteObjectValue("", m.GetGameJson())
-		if err != nil {
-			return err
-		}
-	} else if m.GetGamePgn() != nil {
-		err := writer.WriteObjectValue("", m.GetGamePgn())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-func (m *BookmarksResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
-	m.gameJson = value
-}
-
-// SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-func (m *BookmarksResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
+func (m *GamesExportBookmarksGetResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
 	m.gamePgn = value
 }
 
@@ -217,7 +139,85 @@ type GamesExportBookmarksRequestBuilderGetRequestConfiguration struct {
 	QueryParameters *GamesExportBookmarksRequestBuilderGetQueryParameters
 }
 
-type BookmarksGetResponseable interface {
+// GamesExportBookmarksResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+type GamesExportBookmarksResponse struct {
+	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+}
+
+// NewGamesExportBookmarksResponse instantiates a new GamesExportBookmarksResponse and sets the default values.
+func NewGamesExportBookmarksResponse() *GamesExportBookmarksResponse {
+	m := &GamesExportBookmarksResponse{}
+	return m
+}
+
+// CreateGamesExportBookmarksResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateGamesExportBookmarksResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewGamesExportBookmarksResponse()
+	if parseNode != nil {
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *GamesExportBookmarksResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	if m.GetGameJson() != nil {
+		return m.GetGameJson().GetFieldDeserializers()
+	} else if m.GetGamePgn() != nil {
+		return m.GetGamePgn().GetFieldDeserializers()
+	}
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+// returns a GameJsonable when successful
+func (m *GamesExportBookmarksResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
+	return m.gameJson
+}
+
+// GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+// returns a GamePgnable when successful
+func (m *GamesExportBookmarksResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
+	return m.gamePgn
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *GamesExportBookmarksResponse) GetIsComposedType() bool {
+	return true
+}
+
+// Serialize serializes information the current object
+func (m *GamesExportBookmarksResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetGameJson() != nil {
+		err := writer.WriteObjectValue("", m.GetGameJson())
+		if err != nil {
+			return err
+		}
+	} else if m.GetGamePgn() != nil {
+		err := writer.WriteObjectValue("", m.GetGamePgn())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+func (m *GamesExportBookmarksResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
+	m.gameJson = value
+}
+
+// SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+func (m *GamesExportBookmarksResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
+	m.gamePgn = value
+}
+
+type GamesExportBookmarksGetResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
@@ -225,7 +225,7 @@ type BookmarksGetResponseable interface {
 	SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable)
 }
 
-type BookmarksResponseable interface {
+type GamesExportBookmarksResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
@@ -250,37 +250,37 @@ func NewGamesExportBookmarksRequestBuilder(rawUrl string, requestAdapter i2ae418
 
 // Get download all games bookmarked by you, in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.
 // Deprecated: This method is obsolete. Use GetAsBookmarksGetResponse instead.
-// returns a BookmarksResponseable when successful
-func (m *GamesExportBookmarksRequestBuilder) Get(ctx context.Context, requestConfiguration *GamesExportBookmarksRequestBuilderGetRequestConfiguration) (BookmarksResponseable, error) {
+// returns a GamesExportBookmarksResponseable when successful
+func (m *GamesExportBookmarksRequestBuilder) Get(ctx context.Context, requestConfiguration *GamesExportBookmarksRequestBuilderGetRequestConfiguration) (GamesExportBookmarksResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateBookmarksResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateGamesExportBookmarksResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(BookmarksResponseable), nil
+	return res.(GamesExportBookmarksResponseable), nil
 }
 
 // GetAsBookmarksGetResponse download all games bookmarked by you, in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.
-// returns a BookmarksGetResponseable when successful
-func (m *GamesExportBookmarksRequestBuilder) GetAsBookmarksGetResponse(ctx context.Context, requestConfiguration *GamesExportBookmarksRequestBuilderGetRequestConfiguration) (BookmarksGetResponseable, error) {
+// returns a GamesExportBookmarksGetResponseable when successful
+func (m *GamesExportBookmarksRequestBuilder) GetAsBookmarksGetResponse(ctx context.Context, requestConfiguration *GamesExportBookmarksRequestBuilderGetRequestConfiguration) (GamesExportBookmarksGetResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateBookmarksGetResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateGamesExportBookmarksGetResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(BookmarksGetResponseable), nil
+	return res.(GamesExportBookmarksGetResponseable), nil
 }
 
 // ToGetRequestInformation download all games bookmarked by you, in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.

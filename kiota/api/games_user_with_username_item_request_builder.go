@@ -15,7 +15,7 @@ type GamesUserWithUsernameItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// GamesUserWithUsernameItemRequestBuilderGetQueryParameters download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled, depending on who is making the request:  - Anonymous request: 20 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
+// GamesUserWithUsernameItemRequestBuilderGetQueryParameters download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled. The effective rate may be lower than the base rates below.  - Anonymous request: 25 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
 type GamesUserWithUsernameItemRequestBuilderGetQueryParameters struct {
 	// Include [accuracy percent](https://lichess.org/page/accuracy) of each player, when available. Only available in JSON.
 	Accuracy *bool "uriparametername:\"accuracy\""
@@ -97,7 +97,7 @@ func NewGamesUserWithUsernameItemRequestBuilder(rawUrl string, requestAdapter i2
 	return NewGamesUserWithUsernameItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled, depending on who is making the request:  - Anonymous request: 20 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
+// Get download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled. The effective rate may be lower than the base rates below.  - Anonymous request: 25 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
 // returns a []byte when successful
 func (m *GamesUserWithUsernameItemRequestBuilder) Get(ctx context.Context, requestConfiguration *GamesUserWithUsernameItemRequestBuilderGetRequestConfiguration) ([]byte, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
@@ -114,7 +114,7 @@ func (m *GamesUserWithUsernameItemRequestBuilder) Get(ctx context.Context, reque
 	return res.([]byte), nil
 }
 
-// ToGetRequestInformation download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled, depending on who is making the request:  - Anonymous request: 20 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
+// ToGetRequestInformation download all games of any user in PGN or [ndjson](#description/streaming-with-nd-json) format.Games are sorted by reverse chronological order (most recent first).We recommend streaming the response, for it can be very long.<https://lichess.org/@/german11> for instance has more than 500,000 games.The game stream is throttled. The effective rate may be lower than the base rates below.  - Anonymous request: 25 games per second  - [OAuth2 authenticated](#description/authentication) request: 30 games per second  - Authenticated, downloading your own games: 60 games per second
 // returns a *RequestInformation when successful
 func (m *GamesUserWithUsernameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *GamesUserWithUsernameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

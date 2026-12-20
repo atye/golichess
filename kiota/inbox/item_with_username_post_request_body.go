@@ -10,6 +10,8 @@ import (
 type ItemWithUsernamePostRequestBody struct {
 	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 	additionalData map[string]any
+	// Optional oauth token of the user you are sending a message to.It proves you have some kind of relationship with the user, and increases the chances of message delivery.
+	destToken *string
 	// The text property
 	text *string
 }
@@ -33,10 +35,26 @@ func (m *ItemWithUsernamePostRequestBody) GetAdditionalData() map[string]any {
 	return m.additionalData
 }
 
+// GetDestToken gets the destToken property value. Optional oauth token of the user you are sending a message to.It proves you have some kind of relationship with the user, and increases the chances of message delivery.
+// returns a *string when successful
+func (m *ItemWithUsernamePostRequestBody) GetDestToken() *string {
+	return m.destToken
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ItemWithUsernamePostRequestBody) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["destToken"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDestToken(val)
+		}
+		return nil
+	}
 	res["text"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -59,6 +77,12 @@ func (m *ItemWithUsernamePostRequestBody) GetText() *string {
 // Serialize serializes information the current object
 func (m *ItemWithUsernamePostRequestBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("destToken", m.GetDestToken())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("text", m.GetText())
 		if err != nil {
 			return err
@@ -78,6 +102,11 @@ func (m *ItemWithUsernamePostRequestBody) SetAdditionalData(value map[string]any
 	m.additionalData = value
 }
 
+// SetDestToken sets the destToken property value. Optional oauth token of the user you are sending a message to.It proves you have some kind of relationship with the user, and increases the chances of message delivery.
+func (m *ItemWithUsernamePostRequestBody) SetDestToken(value *string) {
+	m.destToken = value
+}
+
 // SetText sets the text property value. The text property
 func (m *ItemWithUsernamePostRequestBody) SetText(value *string) {
 	m.text = value
@@ -86,6 +115,8 @@ func (m *ItemWithUsernamePostRequestBody) SetText(value *string) {
 type ItemWithUsernamePostRequestBodyable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetDestToken() *string
 	GetText() *string
+	SetDestToken(value *string)
 	SetText(value *string)
 }

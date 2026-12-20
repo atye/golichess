@@ -14,6 +14,8 @@ type OpeningExplorerGamePlayer struct {
 	name *string
 	// The rating property
 	rating *int32
+	// Title of the player, if any
+	title *string
 }
 
 // NewOpeningExplorerGamePlayer instantiates a new OpeningExplorerGamePlayer and sets the default values.
@@ -59,6 +61,16 @@ func (m *OpeningExplorerGamePlayer) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["title"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTitle(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -74,6 +86,12 @@ func (m *OpeningExplorerGamePlayer) GetRating() *int32 {
 	return m.rating
 }
 
+// GetTitle gets the title property value. Title of the player, if any
+// returns a *string when successful
+func (m *OpeningExplorerGamePlayer) GetTitle() *string {
+	return m.title
+}
+
 // Serialize serializes information the current object
 func (m *OpeningExplorerGamePlayer) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
@@ -84,6 +102,12 @@ func (m *OpeningExplorerGamePlayer) Serialize(writer i878a80d2330e89d26896388a3f
 	}
 	{
 		err := writer.WriteInt32Value("rating", m.GetRating())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("title", m.GetTitle())
 		if err != nil {
 			return err
 		}
@@ -112,11 +136,18 @@ func (m *OpeningExplorerGamePlayer) SetRating(value *int32) {
 	m.rating = value
 }
 
+// SetTitle sets the title property value. Title of the player, if any
+func (m *OpeningExplorerGamePlayer) SetTitle(value *string) {
+	m.title = value
+}
+
 type OpeningExplorerGamePlayerable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetName() *string
 	GetRating() *int32
+	GetTitle() *string
 	SetName(value *string)
 	SetRating(value *int32)
+	SetTitle(value *string)
 }

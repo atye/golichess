@@ -5,7 +5,6 @@ package api
 
 import (
 	"context"
-	i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7 "github.com/atye/golichess/kiota/models"
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
@@ -20,22 +19,6 @@ type AccountKidRequestBuilderGetRequestConfiguration struct {
 	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
 	// Request options
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
-}
-
-// AccountKidRequestBuilderPostQueryParameters set the kid mode status of the logged in user.- <https://lichess.org/account/kid>
-type AccountKidRequestBuilderPostQueryParameters struct {
-	// Kid mode status
-	V *bool "uriparametername:\"v\""
-}
-
-// AccountKidRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
-type AccountKidRequestBuilderPostRequestConfiguration struct {
-	// Request headers
-	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-	// Request options
-	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
-	// Request query parameters
-	QueryParameters *AccountKidRequestBuilderPostQueryParameters
 }
 
 // NewAccountKidRequestBuilderInternal instantiates a new AccountKidRequestBuilder and sets the default values.
@@ -88,43 +71,11 @@ func (m *AccountKidRequestBuilder) GetAsKidGetResponse(ctx context.Context, requ
 	return res.(AccountKidGetResponseable), nil
 }
 
-// Post set the kid mode status of the logged in user.- <https://lichess.org/account/kid>
-// returns a Okable when successful
-func (m *AccountKidRequestBuilder) Post(ctx context.Context, requestConfiguration *AccountKidRequestBuilderPostRequestConfiguration) (i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.Okable, error) {
-	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
-	if err != nil {
-		return nil, err
-	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.CreateOkFromDiscriminatorValue, nil)
-	if err != nil {
-		return nil, err
-	}
-	if res == nil {
-		return nil, nil
-	}
-	return res.(i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.Okable), nil
-}
-
 // ToGetRequestInformation read the kid mode status of the logged in user.- <https://lichess.org/account/kid>
 // returns a *RequestInformation when successful
 func (m *AccountKidRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *AccountKidRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	if requestConfiguration != nil {
-		requestInfo.Headers.AddAll(requestConfiguration.Headers)
-		requestInfo.AddRequestOptions(requestConfiguration.Options)
-	}
-	requestInfo.Headers.TryAdd("Accept", "application/json")
-	return requestInfo, nil
-}
-
-// ToPostRequestInformation set the kid mode status of the logged in user.- <https://lichess.org/account/kid>
-// returns a *RequestInformation when successful
-func (m *AccountKidRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *AccountKidRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, "{+baseurl}/api/account/kid?v={v}", m.BaseRequestBuilder.PathParameters)
-	if requestConfiguration != nil {
-		if requestConfiguration.QueryParameters != nil {
-			requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
-		}
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}

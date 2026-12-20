@@ -56,6 +56,12 @@ func NewStudyRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb
 	return NewStudyRequestBuilderInternal(urlParams, requestAdapter)
 }
 
+// Member the member property
+// returns a *StudyMemberRequestBuilder when successful
+func (m *StudyRequestBuilder) Member() *StudyMemberRequestBuilder {
+	return NewStudyMemberRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Post create a [study](https://lichess.org/study), and a new empty chapter within it.You can make up to 30 new studies per day.
 // Deprecated: This method is obsolete. Use PostAsStudyPostResponse instead.
 // returns a StudyResponseable when successful

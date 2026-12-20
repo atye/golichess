@@ -15,24 +15,24 @@ type UserItemCurrentGameRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// CurrentGameGetResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-type CurrentGameGetResponse struct {
+// UserItemCurrentGameGetResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+type UserItemCurrentGameGetResponse struct {
 	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 }
 
-// NewCurrentGameGetResponse instantiates a new CurrentGameGetResponse and sets the default values.
-func NewCurrentGameGetResponse() *CurrentGameGetResponse {
-	m := &CurrentGameGetResponse{}
+// NewUserItemCurrentGameGetResponse instantiates a new UserItemCurrentGameGetResponse and sets the default values.
+func NewUserItemCurrentGameGetResponse() *UserItemCurrentGameGetResponse {
+	m := &UserItemCurrentGameGetResponse{}
 	return m
 }
 
-// CreateCurrentGameGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreateUserItemCurrentGameGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateCurrentGameGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCurrentGameGetResponse()
+func CreateUserItemCurrentGameGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewUserItemCurrentGameGetResponse()
 	if parseNode != nil {
 	}
 	return result, nil
@@ -40,7 +40,7 @@ func CreateCurrentGameGetResponseFromDiscriminatorValue(parseNode i878a80d2330e8
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CurrentGameGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *UserItemCurrentGameGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	if m.GetGameJson() != nil {
 		return m.GetGameJson().GetFieldDeserializers()
 	} else if m.GetGamePgn() != nil {
@@ -51,24 +51,24 @@ func (m *CurrentGameGetResponse) GetFieldDeserializers() map[string]func(i878a80
 
 // GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 // returns a GameJsonable when successful
-func (m *CurrentGameGetResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
+func (m *UserItemCurrentGameGetResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
 	return m.gameJson
 }
 
 // GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
 // returns a GamePgnable when successful
-func (m *CurrentGameGetResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
+func (m *UserItemCurrentGameGetResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
 	return m.gamePgn
 }
 
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *CurrentGameGetResponse) GetIsComposedType() bool {
+func (m *UserItemCurrentGameGetResponse) GetIsComposedType() bool {
 	return true
 }
 
 // Serialize serializes information the current object
-func (m *CurrentGameGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *UserItemCurrentGameGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetGameJson() != nil {
 		err := writer.WriteObjectValue("", m.GetGameJson())
 		if err != nil {
@@ -84,90 +84,12 @@ func (m *CurrentGameGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487
 }
 
 // SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-func (m *CurrentGameGetResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
+func (m *UserItemCurrentGameGetResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
 	m.gameJson = value
 }
 
 // SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-func (m *CurrentGameGetResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
-	m.gamePgn = value
-}
-
-// CurrentGameResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-type CurrentGameResponse struct {
-	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-}
-
-// NewCurrentGameResponse instantiates a new CurrentGameResponse and sets the default values.
-func NewCurrentGameResponse() *CurrentGameResponse {
-	m := &CurrentGameResponse{}
-	return m
-}
-
-// CreateCurrentGameResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateCurrentGameResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewCurrentGameResponse()
-	if parseNode != nil {
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *CurrentGameResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	if m.GetGameJson() != nil {
-		return m.GetGameJson().GetFieldDeserializers()
-	} else if m.GetGamePgn() != nil {
-		return m.GetGamePgn().GetFieldDeserializers()
-	}
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-// returns a GameJsonable when successful
-func (m *CurrentGameResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
-	return m.gameJson
-}
-
-// GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-// returns a GamePgnable when successful
-func (m *CurrentGameResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
-	return m.gamePgn
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *CurrentGameResponse) GetIsComposedType() bool {
-	return true
-}
-
-// Serialize serializes information the current object
-func (m *CurrentGameResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetGameJson() != nil {
-		err := writer.WriteObjectValue("", m.GetGameJson())
-		if err != nil {
-			return err
-		}
-	} else if m.GetGamePgn() != nil {
-		err := writer.WriteObjectValue("", m.GetGamePgn())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
-func (m *CurrentGameResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
-	m.gameJson = value
-}
-
-// SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
-func (m *CurrentGameResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
+func (m *UserItemCurrentGameGetResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
 	m.gamePgn = value
 }
 
@@ -203,7 +125,85 @@ type UserItemCurrentGameRequestBuilderGetRequestConfiguration struct {
 	QueryParameters *UserItemCurrentGameRequestBuilderGetQueryParameters
 }
 
-type CurrentGameGetResponseable interface {
+// UserItemCurrentGameResponse composed type wrapper for classes i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable, i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+type UserItemCurrentGameResponse struct {
+	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+	gameJson i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+	// Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+	gamePgn i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+}
+
+// NewUserItemCurrentGameResponse instantiates a new UserItemCurrentGameResponse and sets the default values.
+func NewUserItemCurrentGameResponse() *UserItemCurrentGameResponse {
+	m := &UserItemCurrentGameResponse{}
+	return m
+}
+
+// CreateUserItemCurrentGameResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateUserItemCurrentGameResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewUserItemCurrentGameResponse()
+	if parseNode != nil {
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *UserItemCurrentGameResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	if m.GetGameJson() != nil {
+		return m.GetGameJson().GetFieldDeserializers()
+	} else if m.GetGamePgn() != nil {
+		return m.GetGamePgn().GetFieldDeserializers()
+	}
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetGameJson gets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+// returns a GameJsonable when successful
+func (m *UserItemCurrentGameResponse) GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable {
+	return m.gameJson
+}
+
+// GetGamePgn gets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+// returns a GamePgnable when successful
+func (m *UserItemCurrentGameResponse) GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable {
+	return m.gamePgn
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *UserItemCurrentGameResponse) GetIsComposedType() bool {
+	return true
+}
+
+// Serialize serializes information the current object
+func (m *UserItemCurrentGameResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetGameJson() != nil {
+		err := writer.WriteObjectValue("", m.GetGameJson())
+		if err != nil {
+			return err
+		}
+	} else if m.GetGamePgn() != nil {
+		err := writer.WriteObjectValue("", m.GetGamePgn())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetGameJson sets the GameJson property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
+func (m *UserItemCurrentGameResponse) SetGameJson(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable) {
+	m.gameJson = value
+}
+
+// SetGamePgn sets the GamePgn property value. Composed type representation for type i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
+func (m *UserItemCurrentGameResponse) SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable) {
+	m.gamePgn = value
+}
+
+type UserItemCurrentGameGetResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
@@ -211,7 +211,7 @@ type CurrentGameGetResponseable interface {
 	SetGamePgn(value i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable)
 }
 
-type CurrentGameResponseable interface {
+type UserItemCurrentGameResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetGameJson() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GameJsonable
 	GetGamePgn() i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.GamePgnable
@@ -236,37 +236,37 @@ func NewUserItemCurrentGameRequestBuilder(rawUrl string, requestAdapter i2ae4187
 
 // Get download the ongoing game, or the last game played, of a user.Available in either PGN or JSON format.Ongoing games are delayed by 3 moves, as to prevent cheat bots from using this API.
 // Deprecated: This method is obsolete. Use GetAsCurrentGameGetResponse instead.
-// returns a CurrentGameResponseable when successful
-func (m *UserItemCurrentGameRequestBuilder) Get(ctx context.Context, requestConfiguration *UserItemCurrentGameRequestBuilderGetRequestConfiguration) (CurrentGameResponseable, error) {
+// returns a UserItemCurrentGameResponseable when successful
+func (m *UserItemCurrentGameRequestBuilder) Get(ctx context.Context, requestConfiguration *UserItemCurrentGameRequestBuilderGetRequestConfiguration) (UserItemCurrentGameResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCurrentGameResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateUserItemCurrentGameResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(CurrentGameResponseable), nil
+	return res.(UserItemCurrentGameResponseable), nil
 }
 
 // GetAsCurrentGameGetResponse download the ongoing game, or the last game played, of a user.Available in either PGN or JSON format.Ongoing games are delayed by 3 moves, as to prevent cheat bots from using this API.
-// returns a CurrentGameGetResponseable when successful
-func (m *UserItemCurrentGameRequestBuilder) GetAsCurrentGameGetResponse(ctx context.Context, requestConfiguration *UserItemCurrentGameRequestBuilderGetRequestConfiguration) (CurrentGameGetResponseable, error) {
+// returns a UserItemCurrentGameGetResponseable when successful
+func (m *UserItemCurrentGameRequestBuilder) GetAsCurrentGameGetResponse(ctx context.Context, requestConfiguration *UserItemCurrentGameRequestBuilderGetRequestConfiguration) (UserItemCurrentGameGetResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCurrentGameGetResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateUserItemCurrentGameGetResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(CurrentGameGetResponseable), nil
+	return res.(UserItemCurrentGameGetResponseable), nil
 }
 
 // ToGetRequestInformation download the ongoing game, or the last game played, of a user.Available in either PGN or JSON format.Ongoing games are delayed by 3 moves, as to prevent cheat bots from using this API.

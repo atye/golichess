@@ -36,14 +36,14 @@ type PlayerRequestBuilderGetQueryParameters struct {
 	Player *string "uriparametername:\"player\""
 	// Number of recent games to display
 	RecentGames *int32 "uriparametername:\"recentGames\""
-	// Include only games from this month or later
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`for January of that year
 	Since *string "uriparametername:\"since\""
 	// Comma separated list of game speeds to look for
 	// Deprecated: This property is deprecated, use SpeedsAsSpeed instead
 	Speeds []string "uriparametername:\"speeds\""
 	// Comma separated list of game speeds to look for
 	SpeedsAsSpeed []i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.Speed "uriparametername:\"speeds\""
-	// Include only games from this month or earlier
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`for December of that year
 	Until *string "uriparametername:\"until\""
 	// Variant
 	// Deprecated: This property is deprecated, use VariantAsVariantKey instead
@@ -105,7 +105,7 @@ func (m *PlayerRequestBuilder) ToGetRequestInformation(ctx context.Context, requ
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/x-ndjson")
+	requestInfo.Headers.TryAdd("Accept", "application/x-ndjson, text/plain;q=0.9")
 	return requestInfo, nil
 }
 

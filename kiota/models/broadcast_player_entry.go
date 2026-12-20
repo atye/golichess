@@ -10,7 +10,7 @@ import (
 type BroadcastPlayerEntry struct {
 	BroadcastPlayerWithFed
 	// Performance ratings by FIDE time control.
-	performances StatByFideTCable
+	performances BroadcastPlayerPerformanceable
 	// The played property
 	played *int32
 	// The rank property
@@ -44,12 +44,12 @@ func CreateBroadcastPlayerEntryFromDiscriminatorValue(parseNode i878a80d2330e89d
 func (m *BroadcastPlayerEntry) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.BroadcastPlayerWithFed.GetFieldDeserializers()
 	res["performances"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetObjectValue(CreateStatByFideTCFromDiscriminatorValue)
+		val, err := n.GetObjectValue(CreateBroadcastPlayerPerformanceFromDiscriminatorValue)
 		if err != nil {
 			return err
 		}
 		if val != nil {
-			m.SetPerformances(val.(StatByFideTCable))
+			m.SetPerformances(val.(BroadcastPlayerPerformanceable))
 		}
 		return nil
 	}
@@ -123,8 +123,8 @@ func (m *BroadcastPlayerEntry) GetFieldDeserializers() map[string]func(i878a80d2
 }
 
 // GetPerformances gets the performances property value. Performance ratings by FIDE time control.
-// returns a StatByFideTCable when successful
-func (m *BroadcastPlayerEntry) GetPerformances() StatByFideTCable {
+// returns a BroadcastPlayerPerformanceable when successful
+func (m *BroadcastPlayerEntry) GetPerformances() BroadcastPlayerPerformanceable {
 	return m.performances
 }
 
@@ -222,7 +222,7 @@ func (m *BroadcastPlayerEntry) Serialize(writer i878a80d2330e89d26896388a3f487ee
 }
 
 // SetPerformances sets the performances property value. Performance ratings by FIDE time control.
-func (m *BroadcastPlayerEntry) SetPerformances(value StatByFideTCable) {
+func (m *BroadcastPlayerEntry) SetPerformances(value BroadcastPlayerPerformanceable) {
 	m.performances = value
 }
 
@@ -259,14 +259,14 @@ func (m *BroadcastPlayerEntry) SetTiebreaks(value []BroadcastPlayerTiebreakable)
 type BroadcastPlayerEntryable interface {
 	BroadcastPlayerWithFedable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	GetPerformances() StatByFideTCable
+	GetPerformances() BroadcastPlayerPerformanceable
 	GetPlayed() *int32
 	GetRank() *int32
 	GetRatingDiffs() StatByFideTCable
 	GetRatingsMap() StatByFideTCable
 	GetScore() *float64
 	GetTiebreaks() []BroadcastPlayerTiebreakable
-	SetPerformances(value StatByFideTCable)
+	SetPerformances(value BroadcastPlayerPerformanceable)
 	SetPlayed(value *int32)
 	SetRank(value *int32)
 	SetRatingDiffs(value StatByFideTCable)

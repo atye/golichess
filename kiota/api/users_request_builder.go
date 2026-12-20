@@ -14,7 +14,7 @@ type UsersRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// UsersRequestBuilderPostQueryParameters get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 8,000 users every 10 minutes, and 120,000 every day.
+// UsersRequestBuilderPostQueryParameters get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 10,000 users every 10 minutes, and 150,000 every day, when the request is authenticated.Fewer when the request is anonymous.
 type UsersRequestBuilderPostQueryParameters struct {
 	// Include user profile data
 	Profile *bool "uriparametername:\"profile\""
@@ -47,7 +47,7 @@ func NewUsersRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb
 	return NewUsersRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 8,000 users every 10 minutes, and 120,000 every day.
+// Post get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 10,000 users every 10 minutes, and 150,000 every day, when the request is authenticated.Fewer when the request is anonymous.
 // returns a []Userable when successful
 func (m *UsersRequestBuilder) Post(ctx context.Context, body *string, requestConfiguration *UsersRequestBuilderPostRequestConfiguration) ([]i9c7bd2a4616e157afccf66fb4f0e43fe37d5e83f0fbb4153877fc42d06fad6f7.Userable, error) {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
@@ -73,7 +73,7 @@ func (m *UsersRequestBuilder) Status() *UsersStatusRequestBuilder {
 	return NewUsersStatusRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
-// ToPostRequestInformation get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 8,000 users every 10 minutes, and 120,000 every day.
+// ToPostRequestInformation get up to 300 users by their IDs. Users are returned in the same order as the IDs.The method is `POST` to allow a longer list of IDs to be sent in the request body.Please do not try to download all the Lichess users with this endpoint, or any other endpoint.An API is not a way to fully export a website. We do not provide a full download of the Lichess users.This endpoint is limited to 10,000 users every 10 minutes, and 150,000 every day, when the request is authenticated.Fewer when the request is anonymous.
 // returns a *RequestInformation when successful
 func (m *UsersRequestBuilder) ToPostRequestInformation(ctx context.Context, body *string, requestConfiguration *UsersRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

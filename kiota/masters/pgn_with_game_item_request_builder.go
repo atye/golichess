@@ -61,7 +61,7 @@ func (m *PgnWithGameItemRequestBuilder) ToGetRequestInformation(ctx context.Cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/x-chess-pgn")
+	requestInfo.Headers.TryAdd("Accept", "application/x-chess-pgn, text/plain;q=0.9")
 	return requestInfo, nil
 }
 

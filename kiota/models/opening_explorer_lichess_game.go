@@ -14,16 +14,20 @@ type OpeningExplorerLichessGame struct {
 	black OpeningExplorerGamePlayerable
 	// The id property
 	id *string
+	// The mode property
+	mode *OpeningExplorerLichessGame_mode
 	// The month property
 	month *string
 	// The speed property
 	speed *Speed
+	// Path of the game on lichess.org, `/game/{id}`
+	url *string
 	// The white property
 	white OpeningExplorerGamePlayerable
 	// The winner property
 	winner *GameColor
 	// The year property
-	year *float64
+	year *int32
 }
 
 // NewOpeningExplorerLichessGame instantiates a new OpeningExplorerLichessGame and sets the default values.
@@ -75,6 +79,16 @@ func (m *OpeningExplorerLichessGame) GetFieldDeserializers() map[string]func(i87
 		}
 		return nil
 	}
+	res["mode"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseOpeningExplorerLichessGame_mode)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMode(val.(*OpeningExplorerLichessGame_mode))
+		}
+		return nil
+	}
 	res["month"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -92,6 +106,16 @@ func (m *OpeningExplorerLichessGame) GetFieldDeserializers() map[string]func(i87
 		}
 		if val != nil {
 			m.SetSpeed(val.(*Speed))
+		}
+		return nil
+	}
+	res["url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUrl(val)
 		}
 		return nil
 	}
@@ -116,7 +140,7 @@ func (m *OpeningExplorerLichessGame) GetFieldDeserializers() map[string]func(i87
 		return nil
 	}
 	res["year"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetFloat64Value()
+		val, err := n.GetInt32Value()
 		if err != nil {
 			return err
 		}
@@ -134,6 +158,12 @@ func (m *OpeningExplorerLichessGame) GetId() *string {
 	return m.id
 }
 
+// GetMode gets the mode property value. The mode property
+// returns a *OpeningExplorerLichessGame_mode when successful
+func (m *OpeningExplorerLichessGame) GetMode() *OpeningExplorerLichessGame_mode {
+	return m.mode
+}
+
 // GetMonth gets the month property value. The month property
 // returns a *string when successful
 func (m *OpeningExplorerLichessGame) GetMonth() *string {
@@ -144,6 +174,12 @@ func (m *OpeningExplorerLichessGame) GetMonth() *string {
 // returns a *Speed when successful
 func (m *OpeningExplorerLichessGame) GetSpeed() *Speed {
 	return m.speed
+}
+
+// GetUrl gets the url property value. Path of the game on lichess.org, `/game/{id}`
+// returns a *string when successful
+func (m *OpeningExplorerLichessGame) GetUrl() *string {
+	return m.url
 }
 
 // GetWhite gets the white property value. The white property
@@ -159,8 +195,8 @@ func (m *OpeningExplorerLichessGame) GetWinner() *GameColor {
 }
 
 // GetYear gets the year property value. The year property
-// returns a *float64 when successful
-func (m *OpeningExplorerLichessGame) GetYear() *float64 {
+// returns a *int32 when successful
+func (m *OpeningExplorerLichessGame) GetYear() *int32 {
 	return m.year
 }
 
@@ -174,6 +210,13 @@ func (m *OpeningExplorerLichessGame) Serialize(writer i878a80d2330e89d26896388a3
 	}
 	{
 		err := writer.WriteStringValue("id", m.GetId())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetMode() != nil {
+		cast := (*m.GetMode()).String()
+		err := writer.WriteStringValue("mode", &cast)
 		if err != nil {
 			return err
 		}
@@ -192,6 +235,12 @@ func (m *OpeningExplorerLichessGame) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	{
+		err := writer.WriteStringValue("url", m.GetUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteObjectValue("white", m.GetWhite())
 		if err != nil {
 			return err
@@ -205,7 +254,7 @@ func (m *OpeningExplorerLichessGame) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	{
-		err := writer.WriteFloat64Value("year", m.GetYear())
+		err := writer.WriteInt32Value("year", m.GetYear())
 		if err != nil {
 			return err
 		}
@@ -234,6 +283,11 @@ func (m *OpeningExplorerLichessGame) SetId(value *string) {
 	m.id = value
 }
 
+// SetMode sets the mode property value. The mode property
+func (m *OpeningExplorerLichessGame) SetMode(value *OpeningExplorerLichessGame_mode) {
+	m.mode = value
+}
+
 // SetMonth sets the month property value. The month property
 func (m *OpeningExplorerLichessGame) SetMonth(value *string) {
 	m.month = value
@@ -242,6 +296,11 @@ func (m *OpeningExplorerLichessGame) SetMonth(value *string) {
 // SetSpeed sets the speed property value. The speed property
 func (m *OpeningExplorerLichessGame) SetSpeed(value *Speed) {
 	m.speed = value
+}
+
+// SetUrl sets the url property value. Path of the game on lichess.org, `/game/{id}`
+func (m *OpeningExplorerLichessGame) SetUrl(value *string) {
+	m.url = value
 }
 
 // SetWhite sets the white property value. The white property
@@ -255,7 +314,7 @@ func (m *OpeningExplorerLichessGame) SetWinner(value *GameColor) {
 }
 
 // SetYear sets the year property value. The year property
-func (m *OpeningExplorerLichessGame) SetYear(value *float64) {
+func (m *OpeningExplorerLichessGame) SetYear(value *int32) {
 	m.year = value
 }
 
@@ -264,16 +323,20 @@ type OpeningExplorerLichessGameable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetBlack() OpeningExplorerGamePlayerable
 	GetId() *string
+	GetMode() *OpeningExplorerLichessGame_mode
 	GetMonth() *string
 	GetSpeed() *Speed
+	GetUrl() *string
 	GetWhite() OpeningExplorerGamePlayerable
 	GetWinner() *GameColor
-	GetYear() *float64
+	GetYear() *int32
 	SetBlack(value OpeningExplorerGamePlayerable)
 	SetId(value *string)
+	SetMode(value *OpeningExplorerLichessGame_mode)
 	SetMonth(value *string)
 	SetSpeed(value *Speed)
+	SetUrl(value *string)
 	SetWhite(value OpeningExplorerGamePlayerable)
 	SetWinner(value *GameColor)
-	SetYear(value *float64)
+	SetYear(value *int32)
 }

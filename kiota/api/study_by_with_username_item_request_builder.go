@@ -13,18 +13,26 @@ type StudyByWithUsernameItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
+// StudyByWithUsernameItemRequestBuilderGetQueryParameters get metadata (name and dates) of all studies of a user.If authenticated, then all public, unlisted, and private studies are included.If not, only public (non-unlisted) studies are included.Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+type StudyByWithUsernameItemRequestBuilderGetQueryParameters struct {
+	// Include the list of topics for each study
+	Topics *bool "uriparametername:\"topics\""
+}
+
 // StudyByWithUsernameItemRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type StudyByWithUsernameItemRequestBuilderGetRequestConfiguration struct {
 	// Request headers
 	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
 	// Request options
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request query parameters
+	QueryParameters *StudyByWithUsernameItemRequestBuilderGetQueryParameters
 }
 
 // NewStudyByWithUsernameItemRequestBuilderInternal instantiates a new StudyByWithUsernameItemRequestBuilder and sets the default values.
 func NewStudyByWithUsernameItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *StudyByWithUsernameItemRequestBuilder {
 	m := &StudyByWithUsernameItemRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/study/by/{username}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/api/study/by/{username}{?topics*}", pathParameters),
 	}
 	return m
 }
@@ -64,6 +72,9 @@ func (m *StudyByWithUsernameItemRequestBuilder) Get(ctx context.Context, request
 func (m *StudyByWithUsernameItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *StudyByWithUsernameItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	if requestConfiguration != nil {
+		if requestConfiguration.QueryParameters != nil {
+			requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
+		}
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}

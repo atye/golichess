@@ -14,24 +14,24 @@ type PlayerAutocompleteRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// AutocompleteGetResponse composed type wrapper for classes PlayerAutocompleteGetResponseMember1able, []string
-type AutocompleteGetResponse struct {
+// PlayerAutocompleteGetResponse composed type wrapper for classes PlayerAutocompleteGetResponseMember1able, []string
+type PlayerAutocompleteGetResponse struct {
 	// Composed type representation for type PlayerAutocompleteGetResponseMember1able
 	playerAutocompleteGetResponseMember1 PlayerAutocompleteGetResponseMember1able
 	// Composed type representation for type []string
 	string []string
 }
 
-// NewAutocompleteGetResponse instantiates a new AutocompleteGetResponse and sets the default values.
-func NewAutocompleteGetResponse() *AutocompleteGetResponse {
-	m := &AutocompleteGetResponse{}
+// NewPlayerAutocompleteGetResponse instantiates a new PlayerAutocompleteGetResponse and sets the default values.
+func NewPlayerAutocompleteGetResponse() *PlayerAutocompleteGetResponse {
+	m := &PlayerAutocompleteGetResponse{}
 	return m
 }
 
-// CreateAutocompleteGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// CreatePlayerAutocompleteGetResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateAutocompleteGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewAutocompleteGetResponse()
+func CreatePlayerAutocompleteGetResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewPlayerAutocompleteGetResponse()
 	if parseNode != nil {
 	}
 	if val, err := parseNode.GetCollectionOfPrimitiveValues("string"); val != nil {
@@ -51,7 +51,7 @@ func CreateAutocompleteGetResponseFromDiscriminatorValue(parseNode i878a80d2330e
 
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *AutocompleteGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+func (m *PlayerAutocompleteGetResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
 		return m.GetPlayerAutocompleteGetResponseMember1().GetFieldDeserializers()
 	}
@@ -60,24 +60,24 @@ func (m *AutocompleteGetResponse) GetFieldDeserializers() map[string]func(i878a8
 
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *AutocompleteGetResponse) GetIsComposedType() bool {
+func (m *PlayerAutocompleteGetResponse) GetIsComposedType() bool {
 	return true
 }
 
 // GetPlayerAutocompleteGetResponseMember1 gets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
 // returns a PlayerAutocompleteGetResponseMember1able when successful
-func (m *AutocompleteGetResponse) GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able {
+func (m *PlayerAutocompleteGetResponse) GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able {
 	return m.playerAutocompleteGetResponseMember1
 }
 
 // GetString gets the string property value. Composed type representation for type []string
 // returns a []string when successful
-func (m *AutocompleteGetResponse) GetString() []string {
+func (m *PlayerAutocompleteGetResponse) GetString() []string {
 	return m.string
 }
 
 // Serialize serializes information the current object
-func (m *AutocompleteGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+func (m *PlayerAutocompleteGetResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
 		err := writer.WriteObjectValue("", m.GetPlayerAutocompleteGetResponseMember1())
 		if err != nil {
@@ -93,100 +93,12 @@ func (m *AutocompleteGetResponse) Serialize(writer i878a80d2330e89d26896388a3f48
 }
 
 // SetPlayerAutocompleteGetResponseMember1 sets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
-func (m *AutocompleteGetResponse) SetPlayerAutocompleteGetResponseMember1(value PlayerAutocompleteGetResponseMember1able) {
+func (m *PlayerAutocompleteGetResponse) SetPlayerAutocompleteGetResponseMember1(value PlayerAutocompleteGetResponseMember1able) {
 	m.playerAutocompleteGetResponseMember1 = value
 }
 
 // SetString sets the string property value. Composed type representation for type []string
-func (m *AutocompleteGetResponse) SetString(value []string) {
-	m.string = value
-}
-
-// AutocompleteResponse composed type wrapper for classes PlayerAutocompleteGetResponseMember1able, []string
-type AutocompleteResponse struct {
-	// Composed type representation for type PlayerAutocompleteGetResponseMember1able
-	playerAutocompleteGetResponseMember1 PlayerAutocompleteGetResponseMember1able
-	// Composed type representation for type []string
-	string []string
-}
-
-// NewAutocompleteResponse instantiates a new AutocompleteResponse and sets the default values.
-func NewAutocompleteResponse() *AutocompleteResponse {
-	m := &AutocompleteResponse{}
-	return m
-}
-
-// CreateAutocompleteResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateAutocompleteResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-	result := NewAutocompleteResponse()
-	if parseNode != nil {
-	}
-	if val, err := parseNode.GetCollectionOfPrimitiveValues("string"); val != nil {
-		if err != nil {
-			return nil, err
-		}
-		cast := make([]string, len(val))
-		for i, v := range val {
-			if v != nil {
-				cast[i] = *(v.(*string))
-			}
-		}
-		result.SetString(cast)
-	}
-	return result, nil
-}
-
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
-func (m *AutocompleteResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
-		return m.GetPlayerAutocompleteGetResponseMember1().GetFieldDeserializers()
-	}
-	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
-}
-
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *AutocompleteResponse) GetIsComposedType() bool {
-	return true
-}
-
-// GetPlayerAutocompleteGetResponseMember1 gets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
-// returns a PlayerAutocompleteGetResponseMember1able when successful
-func (m *AutocompleteResponse) GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able {
-	return m.playerAutocompleteGetResponseMember1
-}
-
-// GetString gets the string property value. Composed type representation for type []string
-// returns a []string when successful
-func (m *AutocompleteResponse) GetString() []string {
-	return m.string
-}
-
-// Serialize serializes information the current object
-func (m *AutocompleteResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
-		err := writer.WriteObjectValue("", m.GetPlayerAutocompleteGetResponseMember1())
-		if err != nil {
-			return err
-		}
-	} else if m.GetString() != nil {
-		err := writer.WriteCollectionOfStringValues("", m.GetString())
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// SetPlayerAutocompleteGetResponseMember1 sets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
-func (m *AutocompleteResponse) SetPlayerAutocompleteGetResponseMember1(value PlayerAutocompleteGetResponseMember1able) {
-	m.playerAutocompleteGetResponseMember1 = value
-}
-
-// SetString sets the string property value. Composed type representation for type []string
-func (m *AutocompleteResponse) SetString(value []string) {
+func (m *PlayerAutocompleteGetResponse) SetString(value []string) {
 	m.string = value
 }
 
@@ -222,7 +134,95 @@ type PlayerAutocompleteRequestBuilderGetRequestConfiguration struct {
 	QueryParameters *PlayerAutocompleteRequestBuilderGetQueryParameters
 }
 
-type AutocompleteGetResponseable interface {
+// PlayerAutocompleteResponse composed type wrapper for classes PlayerAutocompleteGetResponseMember1able, []string
+type PlayerAutocompleteResponse struct {
+	// Composed type representation for type PlayerAutocompleteGetResponseMember1able
+	playerAutocompleteGetResponseMember1 PlayerAutocompleteGetResponseMember1able
+	// Composed type representation for type []string
+	string []string
+}
+
+// NewPlayerAutocompleteResponse instantiates a new PlayerAutocompleteResponse and sets the default values.
+func NewPlayerAutocompleteResponse() *PlayerAutocompleteResponse {
+	m := &PlayerAutocompleteResponse{}
+	return m
+}
+
+// CreatePlayerAutocompleteResponseFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreatePlayerAutocompleteResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewPlayerAutocompleteResponse()
+	if parseNode != nil {
+	}
+	if val, err := parseNode.GetCollectionOfPrimitiveValues("string"); val != nil {
+		if err != nil {
+			return nil, err
+		}
+		cast := make([]string, len(val))
+		for i, v := range val {
+			if v != nil {
+				cast[i] = *(v.(*string))
+			}
+		}
+		result.SetString(cast)
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
+func (m *PlayerAutocompleteResponse) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
+		return m.GetPlayerAutocompleteGetResponseMember1().GetFieldDeserializers()
+	}
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *PlayerAutocompleteResponse) GetIsComposedType() bool {
+	return true
+}
+
+// GetPlayerAutocompleteGetResponseMember1 gets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
+// returns a PlayerAutocompleteGetResponseMember1able when successful
+func (m *PlayerAutocompleteResponse) GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able {
+	return m.playerAutocompleteGetResponseMember1
+}
+
+// GetString gets the string property value. Composed type representation for type []string
+// returns a []string when successful
+func (m *PlayerAutocompleteResponse) GetString() []string {
+	return m.string
+}
+
+// Serialize serializes information the current object
+func (m *PlayerAutocompleteResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetPlayerAutocompleteGetResponseMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetPlayerAutocompleteGetResponseMember1())
+		if err != nil {
+			return err
+		}
+	} else if m.GetString() != nil {
+		err := writer.WriteCollectionOfStringValues("", m.GetString())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetPlayerAutocompleteGetResponseMember1 sets the PlayerAutocompleteGetResponseMember1 property value. Composed type representation for type PlayerAutocompleteGetResponseMember1able
+func (m *PlayerAutocompleteResponse) SetPlayerAutocompleteGetResponseMember1(value PlayerAutocompleteGetResponseMember1able) {
+	m.playerAutocompleteGetResponseMember1 = value
+}
+
+// SetString sets the string property value. Composed type representation for type []string
+func (m *PlayerAutocompleteResponse) SetString(value []string) {
+	m.string = value
+}
+
+type PlayerAutocompleteGetResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able
 	GetString() []string
@@ -230,7 +230,7 @@ type AutocompleteGetResponseable interface {
 	SetString(value []string)
 }
 
-type AutocompleteResponseable interface {
+type PlayerAutocompleteResponseable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetPlayerAutocompleteGetResponseMember1() PlayerAutocompleteGetResponseMember1able
 	GetString() []string
@@ -255,37 +255,37 @@ func NewPlayerAutocompleteRequestBuilder(rawUrl string, requestAdapter i2ae4187f
 
 // Get provides autocompletion options for an incomplete username.
 // Deprecated: This method is obsolete. Use GetAsAutocompleteGetResponse instead.
-// returns a AutocompleteResponseable when successful
-func (m *PlayerAutocompleteRequestBuilder) Get(ctx context.Context, requestConfiguration *PlayerAutocompleteRequestBuilderGetRequestConfiguration) (AutocompleteResponseable, error) {
+// returns a PlayerAutocompleteResponseable when successful
+func (m *PlayerAutocompleteRequestBuilder) Get(ctx context.Context, requestConfiguration *PlayerAutocompleteRequestBuilderGetRequestConfiguration) (PlayerAutocompleteResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateAutocompleteResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreatePlayerAutocompleteResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(AutocompleteResponseable), nil
+	return res.(PlayerAutocompleteResponseable), nil
 }
 
 // GetAsAutocompleteGetResponse provides autocompletion options for an incomplete username.
-// returns a AutocompleteGetResponseable when successful
-func (m *PlayerAutocompleteRequestBuilder) GetAsAutocompleteGetResponse(ctx context.Context, requestConfiguration *PlayerAutocompleteRequestBuilderGetRequestConfiguration) (AutocompleteGetResponseable, error) {
+// returns a PlayerAutocompleteGetResponseable when successful
+func (m *PlayerAutocompleteRequestBuilder) GetAsAutocompleteGetResponse(ctx context.Context, requestConfiguration *PlayerAutocompleteRequestBuilderGetRequestConfiguration) (PlayerAutocompleteGetResponseable, error) {
 	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
 	if err != nil {
 		return nil, err
 	}
-	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateAutocompleteGetResponseFromDiscriminatorValue, nil)
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreatePlayerAutocompleteGetResponseFromDiscriminatorValue, nil)
 	if err != nil {
 		return nil, err
 	}
 	if res == nil {
 		return nil, nil
 	}
-	return res.(AutocompleteGetResponseable), nil
+	return res.(PlayerAutocompleteGetResponseable), nil
 }
 
 // ToGetRequestInformation provides autocompletion options for an incomplete username.

@@ -14,7 +14,7 @@ type OpeningExplorerLichess struct {
 	black *int32
 	// The draws property
 	draws *int32
-	// The history property
+	// Only with `history=true`
 	history []OpeningExplorerLichess_historyable
 	// The moves property
 	moves []OpeningExplorerLichess_movesable
@@ -170,7 +170,7 @@ func (m *OpeningExplorerLichess) GetFieldDeserializers() map[string]func(i878a80
 	return res
 }
 
-// GetHistory gets the history property value. The history property
+// GetHistory gets the history property value. Only with `history=true`
 // returns a []OpeningExplorerLichess_historyable when successful
 func (m *OpeningExplorerLichess) GetHistory() []OpeningExplorerLichess_historyable {
 	return m.history
@@ -304,7 +304,7 @@ func (m *OpeningExplorerLichess) SetDraws(value *int32) {
 	m.draws = value
 }
 
-// SetHistory sets the history property value. The history property
+// SetHistory sets the history property value. Only with `history=true`
 func (m *OpeningExplorerLichess) SetHistory(value []OpeningExplorerLichess_historyable) {
 	m.history = value
 }
