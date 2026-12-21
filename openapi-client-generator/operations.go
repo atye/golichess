@@ -498,7 +498,8 @@ type APIUsersParams struct {
 // The method is `POST` to allow a longer list of IDs to be sent in the request body.
 // Please do not try to download all the Lichess users with this endpoint, or any other endpoint.
 // An API is not a way to fully export a website. We do not provide a full download of the Lichess users.
-// This endpoint is limited to 8,000 users every 10 minutes, and 120,000 every day.
+// This endpoint is limited to 10,000 users every 10 minutes, and 150,000 every day, when the request is authenticated.
+// Fewer when the request is anonymous.
 func (c *Client) APIUsers(ctx context.Context, body string, opts ...APIUsersParams) (*[]User, error) {
 
 	path := "/api/users"
@@ -516,7 +517,7 @@ func (c *Client) APIUsers(ctx context.Context, body string, opts ...APIUsersPara
 	}
 
 	var result []User
-	if err := c.do(ctx, "POST", path, body, "text/plain", &result, "application/json", false); err != nil {
+	if err := c.do(ctx, "POST", path, body, "text/plain", &result, "application/json", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -576,34 +577,6 @@ func (c *Client) AccountKid(ctx context.Context) (*any, error) {
 
 	var result any
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
-// AccountKidPostParams contains the parameters for the AccountKidPost operation.
-// Required parameters are value fields; optional parameters are pointers.
-type AccountKidPostParams struct {
-	// Kid mode status
-	V bool `json:"v"`
-}
-
-// AccountKidPost - Set my kid mode status
-//
-// Set the kid mode status of the logged in user.
-// - <https://lichess.org/account/kid>
-func (c *Client) AccountKidPost(ctx context.Context, params AccountKidPostParams) (*Ok, error) {
-
-	path := "/api/account/kid"
-	queryValues := url.Values{}
-	addQueryParam(queryValues, "v", "form", true, params.V)
-
-	if len(queryValues) > 0 {
-		path += "?" + encodeQuery(queryValues)
-	}
-
-	var result Ok
-	if err := c.do(ctx, "POST", path, nil, "", &result, "application/json", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -703,7 +676,7 @@ func (c *Client) GameChatGet(ctx context.Context, gameID string) (*SpectatorGame
 	path = pathReplace(path, "gameId", "simple", false, gameID)
 
 	var result SpectatorGameChat
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", false); err != nil {
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", false); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -858,8 +831,8 @@ type APIGamesUserParams struct {
 // Games are sorted by reverse chronological order (most recent first).
 // We recommend streaming the response, for it can be very long.
 // <https://lichess.org/@/german11> for instance has more than 500,000 games.
-// The game stream is throttled, depending on who is making the request:
-//   - Anonymous request: 20 games per second
+// The game stream is throttled. The effective rate may be lower than the base rates below.
+//   - Anonymous request: 25 games per second
 //   - [OAuth2 authenticated](#description/authentication) request: 30 games per second
 //   - Authenticated, downloading your own games: 60 games per second
 func (c *Client) APIGamesUser(ctx context.Context, username string, opts ...APIGamesUserParams) (*APIGamesUserResponse, error) {
@@ -1297,6 +1270,21 @@ func (c *Client) BookmarkToggle(ctx context.Context, gameID string, opts ...Book
 		return err
 	}
 	return nil
+}
+
+// APIVersion - Get server version
+//
+// Get the date and git commit of the server code currently deployed.
+// Source code: [github.com/lichess-org/lila](https://github.com/lichess-org/lila).
+func (c *Client) APIVersion(ctx context.Context) (*APIVersionResponse, error) {
+
+	path := "/api/version"
+
+	var result APIVersionResponse
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", false); err != nil {
+		return nil, err
+	}
+	return &result, nil
 }
 
 // TvChannels - Get current TV games
@@ -2312,16 +2300,68 @@ func (c *Client) StudyExportAllPgn(ctx context.Context, username string, opts ..
 	return &result, nil
 }
 
+// StudyListMetadataParams contains the parameters for the StudyListMetadata operation.
+// Required parameters are value fields; optional parameters are pointers.
+type StudyListMetadataParams struct {
+	// Include the list of topics for each study
+	Topics *bool `json:"topics,omitempty"`
+}
+
 // StudyListMetadata - List studies of a user
 //
 // Get metadata (name and dates) of all studies of a user.
 // If authenticated, then all public, unlisted, and private studies are included.
 // If not, only public (non-unlisted) studies are included.
 // Studies are streamed as [ndjson](#description/streaming-with-nd-json).
-func (c *Client) StudyListMetadata(ctx context.Context, username string) (*StudyMetadata, error) {
+func (c *Client) StudyListMetadata(ctx context.Context, username string, opts ...StudyListMetadataParams) (*StudyMetadata, error) {
 
 	path := "/api/study/by/{username}"
 	path = pathReplace(path, "username", "simple", false, username)
+	var params StudyListMetadataParams
+	if len(opts) > 0 {
+		params = opts[0]
+	}
+	queryValues := url.Values{}
+	addQueryParam(queryValues, "topics", "form", true, params.Topics)
+
+	if len(queryValues) > 0 {
+		path += "?" + encodeQuery(queryValues)
+	}
+
+	var result StudyMetadata
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// StudyListMemberParams contains the parameters for the StudyListMember operation.
+// Required parameters are value fields; optional parameters are pointers.
+type StudyListMemberParams struct {
+	// Include the list of topics for each study
+	Topics *bool `json:"topics,omitempty"`
+}
+
+// StudyListMember - List studies I contribute to
+//
+// Get metadata (name and dates) of the studies the logged in user is a member of, but does not own.
+// This is the list of the "Studies I contribute to" tab of the website: studies the user owns are not included,
+// use [List studies of a user](#tag/studies/GET/api/study/by/{username}) for those.
+// Public, unlisted, and private studies are included.
+// Studies are streamed as [ndjson](#description/streaming-with-nd-json).
+func (c *Client) StudyListMember(ctx context.Context, opts ...StudyListMemberParams) (*StudyMetadata, error) {
+
+	path := "/api/study/member"
+	var params StudyListMemberParams
+	if len(opts) > 0 {
+		params = opts[0]
+	}
+	queryValues := url.Values{}
+	addQueryParam(queryValues, "topics", "form", true, params.Topics)
+
+	if len(queryValues) > 0 {
+		path += "?" + encodeQuery(queryValues)
+	}
 
 	var result StudyMetadata
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
@@ -2490,7 +2530,7 @@ func (c *Client) BroadcastsSearch(ctx context.Context, opts ...BroadcastsSearchP
 	}
 
 	var result BroadcastsSearchResponse
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", false); err != nil {
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -3733,7 +3773,7 @@ func (c *Client) BoardGameChatGet(ctx context.Context, gameID string) (*PlayerGa
 	path = pathReplace(path, "gameId", "simple", false, gameID)
 
 	var result PlayerGameChat
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -3982,7 +4022,7 @@ func (c *Client) BotGameChatGet(ctx context.Context, gameID string) (*PlayerGame
 	path = pathReplace(path, "gameId", "simple", false, gameID)
 
 	var result PlayerGameChat
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
@@ -4305,11 +4345,11 @@ func (c *Client) ChallengeStartClocks(ctx context.Context, gameID string, params
 // BulkPairingList - View your bulk pairings
 //
 // Get a list of bulk pairings you created.
-func (c *Client) BulkPairingList(ctx context.Context) (*[]BulkPairing, error) {
+func (c *Client) BulkPairingList(ctx context.Context) (*BulkPairingListResponse, error) {
 
 	path := "/api/bulk-pairing"
 
-	var result []BulkPairing
+	var result BulkPairingListResponse
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
 		return nil, err
 	}
@@ -4843,62 +4883,6 @@ func (c *Client) TokenTest(ctx context.Context, body string) (*map[string]TokenT
 	return &result, nil
 }
 
-// OpeningExplorerMasterParams contains the parameters for the OpeningExplorerMaster operation.
-// Required parameters are value fields; optional parameters are pointers.
-type OpeningExplorerMasterParams struct {
-	// X-FEN of the root position
-	Fen *string `json:"fen,omitempty"`
-	// Comma separated sequence of legal moves in UCI notation.
-	// Play additional moves starting from `fen`.
-	// Required to find an opening name, if `fen` is not an exact match
-	// for a named position.
-	Play *string `json:"play,omitempty"`
-	// Include only games from this year or later
-	Since *int64 `json:"since,omitempty"`
-	// Include only games from this year or earlier
-	Until *int64 `json:"until,omitempty"`
-	// Number of most common moves to display
-	Moves *int64 `json:"moves,omitempty"`
-	// Number of top games to display
-	TopGames *int64 `json:"topGames,omitempty"`
-}
-
-// OpeningExplorerMaster - Masters database
-//
-// **Endpoint: <https://explorer.lichess.org/masters>**
-//
-// Example: `curl https://explorer.lichess.org/masters?play=d2d4,d7d5,c2c4,c7c6,c4d5`
-func (c *Client) OpeningExplorerMaster(ctx context.Context, opts ...OpeningExplorerMasterParams) (*OpeningExplorerMasters, error) {
-
-	path := "/masters"
-	var params OpeningExplorerMasterParams
-	if len(opts) > 0 {
-		params = opts[0]
-	}
-	queryValues := url.Values{}
-	addQueryParam(queryValues, "fen", "form", true, params.Fen)
-
-	addQueryParam(queryValues, "play", "form", true, params.Play)
-
-	addQueryParam(queryValues, "since", "form", true, params.Since)
-
-	addQueryParam(queryValues, "until", "form", true, params.Until)
-
-	addQueryParam(queryValues, "moves", "form", true, params.Moves)
-
-	addQueryParam(queryValues, "topGames", "form", true, params.TopGames)
-
-	if len(queryValues) > 0 {
-		path += "?" + encodeQuery(queryValues)
-	}
-
-	var result OpeningExplorerMasters
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
 // OpeningExplorerLichessParams contains the parameters for the OpeningExplorerLichess operation.
 // Required parameters are value fields; optional parameters are pointers.
 type OpeningExplorerLichessParams struct {
@@ -4918,9 +4902,11 @@ type OpeningExplorerLichessParams struct {
 	// group in the enum (`0` from 0 to 999, `1000` from 1000 to 1199,
 	// ..., `2500` from 2500 to any rating above).
 	Ratings *[]int64 `json:"ratings,omitempty"`
-	// Include only games from this month or later
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`
+	// for January of that year
 	Since *string `json:"since,omitempty"`
-	// Include only games from this month or earlier
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+	// for December of that year
 	Until *string `json:"until,omitempty"`
 	// Number of most common moves to display
 	Moves *int64 `json:"moves,omitempty"`
@@ -4981,7 +4967,82 @@ func (c *Client) OpeningExplorerLichess(ctx context.Context, opts ...OpeningExpl
 
 	var result OpeningExplorerLichess
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
-		return nil, err
+		return nil, parseOpeningExplorerLichessResponse400Error(err)
+	}
+	return &result, nil
+}
+
+// OpeningExplorerMasterParams contains the parameters for the OpeningExplorerMaster operation.
+// Required parameters are value fields; optional parameters are pointers.
+type OpeningExplorerMasterParams struct {
+	// X-FEN of the root position
+	Fen *string `json:"fen,omitempty"`
+	// Comma separated sequence of legal moves in UCI notation.
+	// Play additional moves starting from `fen`.
+	// Required to find an opening name, if `fen` is not an exact match
+	// for a named position.
+	Play *string `json:"play,omitempty"`
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`
+	// for January of that year
+	Since *string `json:"since,omitempty"`
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+	// for December of that year
+	Until *string `json:"until,omitempty"`
+	// Number of most common moves to display
+	Moves *int64 `json:"moves,omitempty"`
+	// Number of top games to display
+	TopGames *int64 `json:"topGames,omitempty"`
+}
+
+// OpeningExplorerMaster - Masters database
+//
+// **Endpoint: <https://explorer.lichess.org/masters>**
+//
+// Example: `curl https://explorer.lichess.org/masters?play=d2d4,d7d5,c2c4,c7c6,c4d5`
+func (c *Client) OpeningExplorerMaster(ctx context.Context, opts ...OpeningExplorerMasterParams) (*OpeningExplorerMasters, error) {
+
+	path := "/masters"
+	var params OpeningExplorerMasterParams
+	if len(opts) > 0 {
+		params = opts[0]
+	}
+	queryValues := url.Values{}
+	addQueryParam(queryValues, "fen", "form", true, params.Fen)
+
+	addQueryParam(queryValues, "play", "form", true, params.Play)
+
+	addQueryParam(queryValues, "since", "form", true, params.Since)
+
+	addQueryParam(queryValues, "until", "form", true, params.Until)
+
+	addQueryParam(queryValues, "moves", "form", true, params.Moves)
+
+	addQueryParam(queryValues, "topGames", "form", true, params.TopGames)
+
+	if len(queryValues) > 0 {
+		path += "?" + encodeQuery(queryValues)
+	}
+
+	var result OpeningExplorerMasters
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
+		return nil, parseOpeningExplorerMasterResponse400Error(err)
+	}
+	return &result, nil
+}
+
+// OpeningExplorerMasterGame - OTB master game
+//
+// **Endpoint: `https://explorer.lichess.org/masters/pgn/{gameId}`**
+//
+// Example: `curl https://explorer.lichess.org/masters/pgn/aAbqI4ey`
+func (c *Client) OpeningExplorerMasterGame(ctx context.Context, gameID string) (*string, error) {
+
+	path := "/masters/pgn/{gameId}"
+	path = pathReplace(path, "gameId", "simple", false, gameID)
+
+	var result string
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-chess-pgn", true); err != nil {
+		return nil, parseOpeningExplorerMasterGameResponse404Error(err)
 	}
 	return &result, nil
 }
@@ -5006,9 +5067,11 @@ type OpeningExplorerPlayerParams struct {
 	Speeds *[]Speed `json:"speeds,omitempty"`
 	// Comma separated list of modes
 	Modes *[]string `json:"modes,omitempty"`
-	// Include only games from this month or later
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`
+	// for January of that year
 	Since *string `json:"since,omitempty"`
-	// Include only games from this month or earlier
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+	// for December of that year
 	Until *string `json:"until,omitempty"`
 	// Number of most common moves to display
 	Moves *int64 `json:"moves,omitempty"`
@@ -5063,24 +5126,112 @@ func (c *Client) OpeningExplorerPlayer(ctx context.Context, params OpeningExplor
 
 	var result OpeningExplorerPlayer
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
-		return nil, err
+		return nil, parseOpeningExplorerPlayerResponse400Error(err)
 	}
 	return &result, nil
 }
 
-// OpeningExplorerMasterGame - OTB master game
-//
-// **Endpoint: `https://explorer.lichess.org/masters/pgn/{gameId}`**
-//
-// Example: `curl https://explorer.lichess.org/masters/pgn/aAbqI4ey`
-func (c *Client) OpeningExplorerMasterGame(ctx context.Context, gameID string) (*string, error) {
+// OpeningExplorerBroadcastsParams contains the parameters for the OpeningExplorerBroadcasts operation.
+// Required parameters are value fields; optional parameters are pointers.
+type OpeningExplorerBroadcastsParams struct {
+	// Variant
+	Variant *VariantKey `json:"variant,omitempty"`
+	// X-FEN or EPD of the root position
+	Fen *string `json:"fen,omitempty"`
+	// Comma separated sequence of legal moves in UCI notation.
+	// Play additional moves starting from `fen`.
+	// Required to find an opening name, if `fen` is not an exact match
+	// for a named position.
+	Play *string `json:"play,omitempty"`
+	// FIDE id of a player, to include only their games (with `color`)
+	Player *int64 `json:"player,omitempty"`
+	// Color of `player` in the games to include (with `player`)
+	Color *string `json:"color,omitempty"`
+	// Comma separated list of game speeds to filter by
+	Speeds *[]Speed `json:"speeds,omitempty"`
+	// Comma separated list of ratings groups to filter by.
+	// Each group ranges from its value to the next higher
+	// group in the enum (`0` from 0 to 999, `1000` from 1000 to 1199,
+	// ..., `2500` from 2500 to any rating above).
+	Ratings *[]int64 `json:"ratings,omitempty"`
+	// Include only games from this month or later: `YYYY-MM`, or `YYYY`
+	// for January of that year
+	Since *string `json:"since,omitempty"`
+	// Include only games from this month or earlier: `YYYY-MM`, or `YYYY`
+	// for December of that year
+	Until *string `json:"until,omitempty"`
+	// Number of most common moves to display
+	Moves *int64 `json:"moves,omitempty"`
+	// Maximum number of top games to display.
+	TopGames *int64 `json:"topGames,omitempty"`
+	// Maximum number of recent games to display.
+	RecentGames *int64 `json:"recentGames,omitempty"`
+	// Optionally retrieve history
+	History *bool `json:"history,omitempty"`
+}
 
-	path := "/masters/pgn/{gameId}"
-	path = pathReplace(path, "gameId", "simple", false, gameID)
+// OpeningExplorerBroadcasts - Broadcast games (experimental)
+//
+// **Endpoint: <https://explorer.lichess.org/broadcasts>**
+//
+// > [!warning]
+// > Experimental: the database, parameters and responses may still change.
+//
+// Over-the-board games relayed by [Lichess broadcasts](https://lichess.org/broadcast).
+//
+// Speeds come from the free-form time controls of the broadcasts, where
+// they can be determined (games without a known speed are only included
+// when not filtering by speed). Ratings are those of the broadcasts,
+// mostly FIDE ratings.
+//
+// With `player` and `color`, only the games of the player with that FIDE
+// id and color are included. Moves then have the average rating of the
+// opponents and the performance of the player instead of the average
+// rating of the movers, and `ratings` filters by the rating of the
+// opponents. Unrated opponents count as 1500.
+//
+// Example: `curl https://explorer.lichess.org/broadcasts?speeds=classical&ratings=2500&play=e2e4,c7c5`
+func (c *Client) OpeningExplorerBroadcasts(ctx context.Context, opts ...OpeningExplorerBroadcastsParams) (*OpeningExplorerBroadcasts, error) {
 
-	var result string
-	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-chess-pgn", true); err != nil {
-		return nil, err
+	path := "/broadcasts"
+	var params OpeningExplorerBroadcastsParams
+	if len(opts) > 0 {
+		params = opts[0]
+	}
+	queryValues := url.Values{}
+	addQueryParam(queryValues, "variant", "form", true, params.Variant)
+
+	addQueryParam(queryValues, "fen", "form", true, params.Fen)
+
+	addQueryParam(queryValues, "play", "form", true, params.Play)
+
+	addQueryParam(queryValues, "player", "form", true, params.Player)
+
+	addQueryParam(queryValues, "color", "form", true, params.Color)
+
+	addQueryParam(queryValues, "speeds", "form", true, params.Speeds)
+
+	addQueryParam(queryValues, "ratings", "form", true, params.Ratings)
+
+	addQueryParam(queryValues, "since", "form", true, params.Since)
+
+	addQueryParam(queryValues, "until", "form", true, params.Until)
+
+	addQueryParam(queryValues, "moves", "form", true, params.Moves)
+
+	addQueryParam(queryValues, "topGames", "form", true, params.TopGames)
+
+	addQueryParam(queryValues, "recentGames", "form", true, params.RecentGames)
+
+	addQueryParam(queryValues, "history", "form", true, params.History)
+
+	if len(queryValues) > 0 {
+		path += "?" + encodeQuery(queryValues)
+	}
+
+	var result OpeningExplorerBroadcasts
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", true); err != nil {
+		return nil, parseOpeningExplorerBroadcastsResponse400Error(err)
 	}
 	return &result, nil
 }

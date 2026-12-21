@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"mime"
 	"net/http"
 )
 
@@ -27,12 +28,21 @@ var (
 
 // APIError represents a non-2xx HTTP response.
 type APIError struct {
-	StatusCode int
-	Status     string
-	Body       []byte
+	StatusCode  int
+	Status      string
+	ContentType string
+	Body        []byte
 }
 
 func (e *APIError) Error() string {
+	if p := e.Problem(); p != nil {
+		if p.Detail != "" {
+			return fmt.Sprintf("API error %s: %s", e.statusLabel(), p.Detail)
+		}
+		if p.Title != "" {
+			return fmt.Sprintf("API error %s: %s", e.statusLabel(), p.Title)
+		}
+	}
 	if len(e.Body) > 0 {
 		return fmt.Sprintf("API error %s: %s", e.statusLabel(), e.Body)
 	}
@@ -50,6 +60,37 @@ func (e *APIError) statusLabel() string {
 		return fmt.Sprintf("%d %s", e.StatusCode, text)
 	}
 	return fmt.Sprintf("%d", e.StatusCode)
+}
+
+// ProblemDetails is an RFC 9457 problem details object.
+type ProblemDetails struct {
+	Type     string `json:"type,omitempty"`
+	Title    string `json:"title,omitempty"`
+	Status   int    `json:"status,omitempty"`
+	Detail   string `json:"detail,omitempty"`
+	Instance string `json:"instance,omitempty"`
+	// Extensions holds every other member, such as an error code, by name.
+	Extensions map[string]json.RawMessage `json:"-"`
+}
+
+// Problem returns the body as RFC 9457 problem details when the response is
+// application/problem+json, and nil otherwise.
+func (e *APIError) Problem() *ProblemDetails {
+	if mediaType, _, _ := mime.ParseMediaType(e.ContentType); mediaType != "application/problem+json" {
+		return nil
+	}
+	var p ProblemDetails
+	var members map[string]json.RawMessage
+	if json.Unmarshal(e.Body, &p) != nil || json.Unmarshal(e.Body, &members) != nil {
+		return nil
+	}
+	for _, name := range []string{"type", "title", "status", "detail", "instance"} {
+		delete(members, name)
+	}
+	if len(members) > 0 {
+		p.Extensions = members
+	}
+	return &p
 }
 
 // Is supports errors.Is by matching on status code.
@@ -272,6 +313,162 @@ func parseOAuthErrorResponse(err error) error {
 		return err
 	}
 	resp := &OAuthErrorResponse{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerLichessResponse400Error wraps an APIError with a parsed string body.
+type OpeningExplorerLichessResponse400Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerLichessResponse400Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerLichessResponse400Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerLichessResponse400Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerLichessResponse400Error{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerMasterResponse400Error wraps an APIError with a parsed string body.
+type OpeningExplorerMasterResponse400Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerMasterResponse400Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerMasterResponse400Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerMasterResponse400Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerMasterResponse400Error{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerMasterGameResponse404Error wraps an APIError with a parsed string body.
+type OpeningExplorerMasterGameResponse404Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerMasterGameResponse404Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerMasterGameResponse404Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerMasterGameResponse404Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerMasterGameResponse404Error{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerPlayerResponse400Error wraps an APIError with a parsed string body.
+type OpeningExplorerPlayerResponse400Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerPlayerResponse400Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerPlayerResponse400Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerPlayerResponse400Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerPlayerResponse400Error{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerPlayerResponse503Error wraps an APIError with a parsed string body.
+type OpeningExplorerPlayerResponse503Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerPlayerResponse503Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerPlayerResponse503Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerPlayerResponse503Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerPlayerResponse503Error{APIError: apiErr}
+	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
+		return resp
+	}
+	return err
+}
+
+// OpeningExplorerBroadcastsResponse400Error wraps an APIError with a parsed string body.
+type OpeningExplorerBroadcastsResponse400Error struct {
+	*APIError
+	Detail string
+}
+
+func (e *OpeningExplorerBroadcastsResponse400Error) Error() string {
+	return e.APIError.Error()
+}
+
+func (e *OpeningExplorerBroadcastsResponse400Error) Unwrap() error {
+	return e.APIError
+}
+
+func parseOpeningExplorerBroadcastsResponse400Error(err error) error {
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || len(apiErr.Body) == 0 {
+		return err
+	}
+	resp := &OpeningExplorerBroadcastsResponse400Error{APIError: apiErr}
 	if json.Unmarshal(apiErr.Body, &resp.Detail) == nil {
 		return resp
 	}

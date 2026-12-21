@@ -365,20 +365,6 @@ func (m *ResponseMeta) AccountKidHeaders() AccountKidHeaders {
 	}
 }
 
-// AccountKidPostHeaders holds the headers AccountKidPost declares. A header the spec
-// types as something other than a string is nil when the response omits it.
-type AccountKidPostHeaders struct {
-	AccessControlAllowOrigin string
-}
-
-// AccountKidPostHeaders reads the headers AccountKidPost declares out of the captured
-// response.
-func (m *ResponseMeta) AccountKidPostHeaders() AccountKidPostHeaders {
-	return AccountKidPostHeaders{
-		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
-	}
-}
-
 // GamePgnHeaders holds the headers GamePgn declares. A header the spec
 // types as something other than a string is nil when the response omits it.
 type GamePgnHeaders struct {
@@ -557,6 +543,20 @@ type BookmarkToggleHeaders struct {
 // response.
 func (m *ResponseMeta) BookmarkToggleHeaders() BookmarkToggleHeaders {
 	return BookmarkToggleHeaders{
+		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
+	}
+}
+
+// APIVersionHeaders holds the headers APIVersion declares. A header the spec
+// types as something other than a string is nil when the response omits it.
+type APIVersionHeaders struct {
+	AccessControlAllowOrigin string
+}
+
+// APIVersionHeaders reads the headers APIVersion declares out of the captured
+// response.
+func (m *ResponseMeta) APIVersionHeaders() APIVersionHeaders {
+	return APIVersionHeaders{
 		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
 	}
 }
@@ -1009,6 +1009,20 @@ type StudyListMetadataHeaders struct {
 // response.
 func (m *ResponseMeta) StudyListMetadataHeaders() StudyListMetadataHeaders {
 	return StudyListMetadataHeaders{
+		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
+	}
+}
+
+// StudyListMemberHeaders holds the headers StudyListMember declares. A header the spec
+// types as something other than a string is nil when the response omits it.
+type StudyListMemberHeaders struct {
+	AccessControlAllowOrigin string
+}
+
+// StudyListMemberHeaders reads the headers StudyListMember declares out of the captured
+// response.
+func (m *ResponseMeta) StudyListMemberHeaders() StudyListMemberHeaders {
+	return StudyListMemberHeaders{
 		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
 	}
 }
@@ -2189,6 +2203,20 @@ func (m *ResponseMeta) APITokenDeleteHeaders() APITokenDeleteHeaders {
 	}
 }
 
+// OpeningExplorerLichessHeaders holds the headers OpeningExplorerLichess declares. A header the spec
+// types as something other than a string is nil when the response omits it.
+type OpeningExplorerLichessHeaders struct {
+	AccessControlAllowOrigin string
+}
+
+// OpeningExplorerLichessHeaders reads the headers OpeningExplorerLichess declares out of the captured
+// response.
+func (m *ResponseMeta) OpeningExplorerLichessHeaders() OpeningExplorerLichessHeaders {
+	return OpeningExplorerLichessHeaders{
+		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
+	}
+}
+
 // OpeningExplorerMasterHeaders holds the headers OpeningExplorerMaster declares. A header the spec
 // types as something other than a string is nil when the response omits it.
 type OpeningExplorerMasterHeaders struct {
@@ -2203,16 +2231,16 @@ func (m *ResponseMeta) OpeningExplorerMasterHeaders() OpeningExplorerMasterHeade
 	}
 }
 
-// OpeningExplorerLichessHeaders holds the headers OpeningExplorerLichess declares. A header the spec
+// OpeningExplorerMasterGameHeaders holds the headers OpeningExplorerMasterGame declares. A header the spec
 // types as something other than a string is nil when the response omits it.
-type OpeningExplorerLichessHeaders struct {
+type OpeningExplorerMasterGameHeaders struct {
 	AccessControlAllowOrigin string
 }
 
-// OpeningExplorerLichessHeaders reads the headers OpeningExplorerLichess declares out of the captured
+// OpeningExplorerMasterGameHeaders reads the headers OpeningExplorerMasterGame declares out of the captured
 // response.
-func (m *ResponseMeta) OpeningExplorerLichessHeaders() OpeningExplorerLichessHeaders {
-	return OpeningExplorerLichessHeaders{
+func (m *ResponseMeta) OpeningExplorerMasterGameHeaders() OpeningExplorerMasterGameHeaders {
+	return OpeningExplorerMasterGameHeaders{
 		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
 	}
 }
@@ -2231,16 +2259,16 @@ func (m *ResponseMeta) OpeningExplorerPlayerHeaders() OpeningExplorerPlayerHeade
 	}
 }
 
-// OpeningExplorerMasterGameHeaders holds the headers OpeningExplorerMasterGame declares. A header the spec
+// OpeningExplorerBroadcastsHeaders holds the headers OpeningExplorerBroadcasts declares. A header the spec
 // types as something other than a string is nil when the response omits it.
-type OpeningExplorerMasterGameHeaders struct {
+type OpeningExplorerBroadcastsHeaders struct {
 	AccessControlAllowOrigin string
 }
 
-// OpeningExplorerMasterGameHeaders reads the headers OpeningExplorerMasterGame declares out of the captured
+// OpeningExplorerBroadcastsHeaders reads the headers OpeningExplorerBroadcasts declares out of the captured
 // response.
-func (m *ResponseMeta) OpeningExplorerMasterGameHeaders() OpeningExplorerMasterGameHeaders {
-	return OpeningExplorerMasterGameHeaders{
+func (m *ResponseMeta) OpeningExplorerBroadcastsHeaders() OpeningExplorerBroadcastsHeaders {
+	return OpeningExplorerBroadcastsHeaders{
 		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
 	}
 }

@@ -207,13 +207,6 @@ type UserExtended struct {
 	FideID   *float64 `json:"fideId,omitempty"`
 }
 
-type RatingHistoryEntry struct {
-	Name   *string   `json:"name,omitempty"`
-	Points [][]int64 `json:"points,omitempty"`
-}
-
-type RatingHistory = []RatingHistoryEntry
-
 type PerfType string
 
 const (
@@ -232,6 +225,13 @@ const (
 	PerfTypeRacingKings    PerfType = "racingKings"
 	PerfTypeThreeCheck     PerfType = "threeCheck"
 )
+
+type RatingHistoryEntry struct {
+	Name   *RatingHistoryEntryName `json:"name,omitempty"`
+	Points [][]int64               `json:"points,omitempty"`
+}
+
+type RatingHistory = []RatingHistoryEntry
 
 type LightUser struct {
 	ID   string `json:"id"`
@@ -457,8 +457,6 @@ type UserPreferences struct {
 	SayGg *int64 `json:"sayGG,omitempty"`
 }
 
-type Ok = any
-
 type GamePgn = string
 
 type Speed string
@@ -499,6 +497,8 @@ type GamePlayerUser struct {
 	Provisional *bool                   `json:"provisional,omitempty"`
 	Analysis    *GamePlayerUserAnalysis `json:"analysis,omitempty"`
 	Team        *string                 `json:"team,omitempty"`
+	// Whether the player berserked. Only present in Arena tournament games.
+	Berserk *bool `json:"berserk,omitempty"`
 }
 
 // GamePlayerAi - One side of a game played by the Stockfish AI. AI sides carry the
@@ -545,6 +545,7 @@ type GameJSON struct {
 	Players     GamePlayers        `json:"players"`
 	InitialFen  *string            `json:"initialFen,omitempty"`
 	Winner      *GameColor         `json:"winner,omitempty"`
+	AbortedBy   *GameColor         `json:"abortedBy,omitempty"`
 	Opening     *GameOpening       `json:"opening,omitempty"`
 	Moves       *string            `json:"moves,omitempty"`
 	Pgn         *string            `json:"pgn,omitempty"`
@@ -559,7 +560,9 @@ type GameJSON struct {
 	Division  *GameJSONDivision  `json:"division,omitempty"`
 }
 
-type SpectatorGameChat = []SpectatorGameChatItem
+type SpectatorGameChat struct {
+	Lines []SpectatorGameChatLinesItem `json:"lines"`
+}
 
 type GameStatusID int64
 
@@ -596,6 +599,8 @@ type GameStreamGame struct {
 
 type GameStream = []GameStreamGame
 
+type Ok = any
+
 type GameSource string
 
 const (
@@ -614,15 +619,15 @@ const (
 	GameSourceSwiss      GameSource = "swiss"
 )
 
+type GameStatus struct {
+	ID   GameStatusID   `json:"id"`
+	Name GameStatusName `json:"name"`
+}
+
 type Variant struct {
 	Key   VariantKey `json:"key"`
 	Name  string     `json:"name"`
 	Short *string    `json:"short,omitempty"`
-}
-
-type GameStatus struct {
-	ID   GameStatusID   `json:"id"`
-	Name GameStatusName `json:"name"`
 }
 
 // MoveStreamEntry represents a union type (oneOf/anyOf).
@@ -995,6 +1000,8 @@ const (
 
 type StudyImportPgnChapters struct {
 	Chapters []StudyImportPgnChaptersChaptersItem `json:"chapters,omitempty"`
+	// An error message, if some of the games could not be imported.
+	Error *string `json:"error,omitempty"`
 }
 
 type StudyMetadata struct {
@@ -1006,6 +1013,8 @@ type StudyMetadata struct {
 	CreatedAt int64 `json:"createdAt"`
 	// The study last update date
 	UpdatedAt int64 `json:"updatedAt"`
+	// The list of topics for the study
+	Topics []string `json:"topics,omitempty"`
 }
 
 // FideTimeControl - FIDE rating category
@@ -1285,6 +1294,8 @@ type StatByFideTc struct {
 	Blitz    *int64 `json:"blitz,omitempty"`
 }
 
+type BroadcastPlayerPerformance = map[string]BroadcastPlayerPerformanceValue
+
 type BroadcastPlayerTiebreak struct {
 	// Extended tiebreak code
 	ExtendedCode BroadcastTiebreakExtendedCode `json:"extendedCode"`
@@ -1301,9 +1312,9 @@ type BroadcastPlayerEntry struct {
 	// Player's ratings at the time of the tournament.
 	RatingsMap *StatByFideTc `json:"ratingsMap,omitempty"`
 	// Performance ratings by FIDE time control.
-	Performances *StatByFideTc             `json:"performances,omitempty"`
-	Tiebreaks    []BroadcastPlayerTiebreak `json:"tiebreaks,omitempty"`
-	Rank         *int64                    `json:"rank,omitempty"`
+	Performances *BroadcastPlayerPerformance `json:"performances,omitempty"`
+	Tiebreaks    []BroadcastPlayerTiebreak   `json:"tiebreaks,omitempty"`
+	Rank         *int64                      `json:"rank,omitempty"`
 }
 
 type BroadcastPointStr string
@@ -1845,6 +1856,7 @@ type GameEventPlayer struct {
 	Name        string `json:"name"`
 	Title       *Title `json:"title,omitempty"`
 	Rating      *int64 `json:"rating,omitempty"`
+	RatingDiff  *int64 `json:"ratingDiff,omitempty"`
 	Provisional *bool  `json:"provisional,omitempty"`
 }
 
@@ -1906,7 +1918,7 @@ type OpponentGoneEvent struct {
 	ClaimWinInSeconds *int64 `json:"claimWinInSeconds,omitempty"`
 }
 
-type PlayerGameChat = []SpectatorGameChatItem
+type PlayerGameChat = []SpectatorGameChatLinesItem
 
 type ChallengeOpenJSON struct {
 	ID          string                `json:"id"`
@@ -1935,7 +1947,7 @@ type BulkPairing struct {
 	PairAt        int64                  `json:"pairAt"`
 	PairedAt      *int64                 `json:"pairedAt"`
 	Rated         bool                   `json:"rated"`
-	StartClocksAt int64                  `json:"startClocksAt"`
+	StartClocksAt *int64                 `json:"startClocksAt"`
 	ScheduledAt   int64                  `json:"scheduledAt"`
 }
 
@@ -2106,17 +2118,53 @@ type OpeningExplorerOpening struct {
 }
 
 type OpeningExplorerGamePlayer struct {
-	Name   string `json:"name"`
-	Rating int64  `json:"rating"`
+	Name string `json:"name"`
+	// Title of the player, if any
+	Title  *string `json:"title,omitempty"`
+	Rating int64   `json:"rating"`
+}
+
+type OpeningExplorerLichessGame struct {
+	ID string `json:"id"`
+	// Path of the game on lichess.org, `/game/{id}`
+	URL    string                    `json:"url"`
+	Winner *GameColor                `json:"winner"`
+	Speed  *Speed                    `json:"speed,omitempty"`
+	Mode   string                    `json:"mode"`
+	White  OpeningExplorerGamePlayer `json:"white"`
+	Black  OpeningExplorerGamePlayer `json:"black"`
+	Year   int64                     `json:"year"`
+	Month  string                    `json:"month"`
+}
+
+type OpeningExplorerLichess struct {
+	Opening     *OpeningExplorerOpening              `json:"opening"`
+	White       int64                                `json:"white"`
+	Draws       int64                                `json:"draws"`
+	Black       int64                                `json:"black"`
+	Moves       []OpeningExplorerLichessMovesItem    `json:"moves"`
+	TopGames    []OpeningExplorerLichessTopGamesItem `json:"topGames"`
+	RecentGames []OpeningExplorerLichessTopGamesItem `json:"recentGames"`
+	// Only with `history=true`
+	History []OpeningExplorerLichessHistoryItem `json:"history,omitempty"`
 }
 
 type OpeningExplorerMastersGame struct {
-	ID     string                    `json:"id"`
+	ID string `json:"id"`
+	// Path of the game on lichess.org, `/import/master/{id}/white`
+	URL    string                    `json:"url"`
 	Winner *GameColor                `json:"winner"`
 	White  OpeningExplorerGamePlayer `json:"white"`
 	Black  OpeningExplorerGamePlayer `json:"black"`
 	Year   int64                     `json:"year"`
-	Month  *string                   `json:"month,omitempty"`
+	// Month of the game, if known
+	Month *string `json:"month"`
+	// Event tag of the game, null if unknown
+	Event *string `json:"event,omitempty"`
+	// Site tag of the game, null if unknown
+	Site *string `json:"site,omitempty"`
+	// Round tag of the game, null if unknown
+	Round *string `json:"round,omitempty"`
 }
 
 type OpeningExplorerMasters struct {
@@ -2128,29 +2176,10 @@ type OpeningExplorerMasters struct {
 	TopGames []OpeningExplorerMastersTopGamesItem `json:"topGames"`
 }
 
-type OpeningExplorerLichessGame struct {
-	ID     string                    `json:"id"`
-	Winner *GameColor                `json:"winner"`
-	Speed  *Speed                    `json:"speed,omitempty"`
-	White  OpeningExplorerGamePlayer `json:"white"`
-	Black  OpeningExplorerGamePlayer `json:"black"`
-	Year   float64                   `json:"year"`
-	Month  *string                   `json:"month"`
-}
-
-type OpeningExplorerLichess struct {
-	Opening     *OpeningExplorerOpening              `json:"opening"`
-	White       int64                                `json:"white"`
-	Draws       int64                                `json:"draws"`
-	Black       int64                                `json:"black"`
-	Moves       []OpeningExplorerLichessMovesItem    `json:"moves"`
-	TopGames    []OpeningExplorerLichessTopGamesItem `json:"topGames"`
-	RecentGames []OpeningExplorerLichessTopGamesItem `json:"recentGames,omitempty"`
-	History     []OpeningExplorerLichessHistoryItem  `json:"history,omitempty"`
-}
-
 type OpeningExplorerPlayerGame struct {
-	ID     string                    `json:"id"`
+	ID string `json:"id"`
+	// Path of the game on lichess.org, `/game/{id}`
+	URL    string                    `json:"url"`
 	Winner *GameColor                `json:"winner"`
 	Speed  Speed                     `json:"speed"`
 	Mode   string                    `json:"mode"`
@@ -2169,6 +2198,47 @@ type OpeningExplorerPlayer struct {
 	Black         int64                                  `json:"black"`
 	Moves         []OpeningExplorerPlayerMovesItem       `json:"moves"`
 	RecentGames   []OpeningExplorerPlayerRecentGamesItem `json:"recentGames"`
+}
+
+type OpeningExplorerBroadcastsGamePlayer struct {
+	Name string `json:"name"`
+	// Title of the player, if any
+	Title *string `json:"title,omitempty"`
+	// FIDE id of the player, if known
+	FideID *int64 `json:"fideId,omitempty"`
+	// Rating of the player, if known (mostly FIDE ratings)
+	Rating *int64 `json:"rating"`
+}
+
+type OpeningExplorerBroadcastsGame struct {
+	URL    string                              `json:"url"`
+	Winner *GameColor                          `json:"winner"`
+	Speed  *Speed                              `json:"speed,omitempty"`
+	White  OpeningExplorerBroadcastsGamePlayer `json:"white"`
+	Black  OpeningExplorerBroadcastsGamePlayer `json:"black"`
+	Year   int64                               `json:"year"`
+	// Month of the game, if known
+	Month *string `json:"month"`
+	// Event tag of the game, null if unknown
+	Event *string `json:"event"`
+	// Site tag of the game, null if unknown
+	Site *string `json:"site"`
+	// Round tag of the game, null if unknown
+	Round *string `json:"round"`
+	// Name of the broadcast
+	BroadcastName string `json:"broadcastName"`
+}
+
+type OpeningExplorerBroadcasts struct {
+	Opening     *OpeningExplorerOpening                 `json:"opening"`
+	White       int64                                   `json:"white"`
+	Draws       int64                                   `json:"draws"`
+	Black       int64                                   `json:"black"`
+	Moves       []OpeningExplorerBroadcastsMovesItem    `json:"moves"`
+	TopGames    []OpeningExplorerBroadcastsTopGamesItem `json:"topGames"`
+	RecentGames []OpeningExplorerBroadcastsTopGamesItem `json:"recentGames"`
+	// Only with `history=true`
+	History []OpeningExplorerLichessHistoryItem `json:"history,omitempty"`
 }
 
 type TablebaseMove struct {
@@ -2241,6 +2311,46 @@ type TopUserPerfsValue struct {
 
 type UserStreamerTwitch struct {
 	Channel *string `json:"channel,omitempty"`
+}
+
+// RatingHistoryEntryName represents a union type (oneOf/anyOf).
+// Variants: string, PerfType
+type RatingHistoryEntryName struct {
+	Value any
+}
+
+// unionValue hands the decoded variant to the parameter encoders, which write
+// the value a union carries rather than the wrapper carrying it.
+func (u RatingHistoryEntryName) unionValue() any {
+	return u.Value
+}
+
+// MarshalJSON implements json.Marshaler for RatingHistoryEntryName.
+func (u RatingHistoryEntryName) MarshalJSON() ([]byte, error) {
+	return json.Marshal(u.Value)
+}
+
+// UnmarshalJSON implements json.Unmarshaler for RatingHistoryEntryName.
+func (u *RatingHistoryEntryName) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		return nil
+	}
+	var errors []error
+	var variant0 string
+	if err := json.Unmarshal(data, &variant0); err == nil {
+		u.Value = variant0
+		return nil
+	} else {
+		errors = append(errors, err)
+	}
+	var variant1 PerfType
+	if err := json.Unmarshal(data, &variant1); err == nil {
+		u.Value = variant1
+		return nil
+	} else {
+		errors = append(errors, err)
+	}
+	return fmt.Errorf("data did not match any variant of RatingHistoryEntryName: %v", errors)
 }
 
 type PerfStatUser struct {
@@ -2326,19 +2436,10 @@ type PerfStatStatResultStreak struct {
 	Loss PerfStatStatResultStreakLoss `json:"loss"`
 }
 
-type PerfStatStatPlayStreakNbCur struct {
-	V int64 `json:"v"`
-}
-
-type PerfStatStatPlayStreakNb struct {
-	Cur PerfStatStatPlayStreakNbCur    `json:"cur"`
-	Max PerfStatStatResultStreakWinCur `json:"max"`
-}
-
 type PerfStatStatPlayStreak struct {
-	Nb       PerfStatStatPlayStreakNb `json:"nb"`
-	Time     PerfStatStatPlayStreakNb `json:"time"`
-	LastDate *time.Time               `json:"lastDate,omitempty"`
+	Nb       PerfStatStatResultStreakWin `json:"nb"`
+	Time     PerfStatStatResultStreakWin `json:"time"`
+	LastDate *time.Time                  `json:"lastDate,omitempty"`
 }
 
 type PerfStatStat struct {
@@ -2722,7 +2823,7 @@ type GameJSONDivision struct {
 	End *int64 `json:"end,omitempty"`
 }
 
-type SpectatorGameChatItem struct {
+type SpectatorGameChatLinesItem struct {
 	Text string `json:"text"`
 	User string `json:"user"`
 }
@@ -2734,8 +2835,9 @@ type GameStreamGameClock struct {
 }
 
 type GameStreamGamePlayersWhite struct {
-	UserID *string `json:"userId,omitempty"`
-	Rating *int64  `json:"rating,omitempty"`
+	UserID      *string `json:"userId,omitempty"`
+	Rating      *int64  `json:"rating,omitempty"`
+	Provisional *bool   `json:"provisional,omitempty"`
 }
 
 type GameStreamGamePlayers struct {
@@ -3021,6 +3123,11 @@ type BroadcastFormGrouping struct {
 	ScoreGroups []string `json:"scoreGroups,omitempty"`
 }
 
+type BroadcastPlayerPerformanceValue struct {
+	Rating      int64 `json:"rating"`
+	IsUncertain bool  `json:"isUncertain"`
+}
+
 type BroadcastPlayerEntryWithFideAndGamesFide struct {
 	// Year of birth
 	Year *int64 `json:"year,omitempty"`
@@ -3243,11 +3350,6 @@ type ExternalEngineWorkVariant3 struct {
 	ExternalEngineWorkCommon
 }
 
-type OpeningExplorerMastersTopGamesItem struct {
-	Uci string `json:"uci"`
-	OpeningExplorerMastersGame
-}
-
 type OpeningExplorerLichessMovesItem struct {
 	Uci           string                      `json:"uci"`
 	San           string                      `json:"san"`
@@ -3271,6 +3373,11 @@ type OpeningExplorerLichessHistoryItem struct {
 	Black int64  `json:"black"`
 }
 
+type OpeningExplorerMastersTopGamesItem struct {
+	Uci string `json:"uci"`
+	OpeningExplorerMastersGame
+}
+
 type OpeningExplorerPlayerMovesItem struct {
 	Uci                   string                     `json:"uci"`
 	San                   string                     `json:"san"`
@@ -3286,6 +3393,27 @@ type OpeningExplorerPlayerMovesItem struct {
 type OpeningExplorerPlayerRecentGamesItem struct {
 	Uci string `json:"uci"`
 	OpeningExplorerPlayerGame
+}
+
+type OpeningExplorerBroadcastsMovesItem struct {
+	Uci string `json:"uci"`
+	San string `json:"san"`
+	// Average rating of the players making the move, unless `player` is given
+	AverageRating *int64 `json:"averageRating,omitempty"`
+	// Average rating of the opponents of `player`, if given
+	AverageOpponentRating *int64 `json:"averageOpponentRating,omitempty"`
+	// Performance rating of `player`, if given
+	Performance *int64                         `json:"performance,omitempty"`
+	White       int64                          `json:"white"`
+	Draws       int64                          `json:"draws"`
+	Black       int64                          `json:"black"`
+	Game        *OpeningExplorerBroadcastsGame `json:"game"`
+	Opening     *OpeningExplorerOpening        `json:"opening"`
+}
+
+type OpeningExplorerBroadcastsTopGamesItem struct {
+	Uci string `json:"uci"`
+	OpeningExplorerBroadcastsGame
 }
 
 type APIUsersStatusResponseItem struct {
@@ -3469,12 +3597,84 @@ func (u *GamesExportIdsResponse) UnmarshalJSON(data []byte) error {
 	return fmt.Errorf("data did not match any variant of GamesExportIdsResponse: %v", errors)
 }
 
-type APIAccountPlayingResponseNowPlayingItemOpponent struct {
+type Player2 struct {
 	ID         string `json:"id"`
 	Username   string `json:"username"`
 	Rating     *int64 `json:"rating,omitempty"`
 	RatingDiff *int64 `json:"ratingDiff,omitempty"`
-	Ai         *int64 `json:"ai,omitempty"`
+}
+
+type AnonymousOpponent struct {
+	ID       any    `json:"id"`
+	Username string `json:"username"`
+}
+
+// APIAccountPlayingResponseNowPlayingItemOpponent represents a union type (oneOf/anyOf).
+// Variants: Player2, AnonymousOpponent, AiOpponent
+type APIAccountPlayingResponseNowPlayingItemOpponent struct {
+	Value any
+}
+
+// Base returns the APIAccountPlayingResponseNowPlayingItemOpponentBase that every variant of APIAccountPlayingResponseNowPlayingItemOpponent carries, or
+// nil when Value holds none of them. It is a copy: writing to it does not change
+// the value the union holds.
+func (u APIAccountPlayingResponseNowPlayingItemOpponent) Base() *APIAccountPlayingResponseNowPlayingItemOpponentBase {
+	switch v := u.Value.(type) {
+	case Player2:
+		return &APIAccountPlayingResponseNowPlayingItemOpponentBase{
+			Username: v.Username,
+		}
+	case AnonymousOpponent:
+		return &APIAccountPlayingResponseNowPlayingItemOpponentBase{
+			Username: v.Username,
+		}
+	case AiOpponent:
+		return &APIAccountPlayingResponseNowPlayingItemOpponentBase{
+			Username: v.Username,
+		}
+	}
+	return nil
+}
+
+// unionValue hands the decoded variant to the parameter encoders, which write
+// the value a union carries rather than the wrapper carrying it.
+func (u APIAccountPlayingResponseNowPlayingItemOpponent) unionValue() any {
+	return u.Value
+}
+
+// MarshalJSON implements json.Marshaler for APIAccountPlayingResponseNowPlayingItemOpponent.
+func (u APIAccountPlayingResponseNowPlayingItemOpponent) MarshalJSON() ([]byte, error) {
+	return json.Marshal(u.Value)
+}
+
+// UnmarshalJSON implements json.Unmarshaler for APIAccountPlayingResponseNowPlayingItemOpponent.
+func (u *APIAccountPlayingResponseNowPlayingItemOpponent) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		return nil
+	}
+	var errors []error
+	var variant0 Player2
+	if err := json.Unmarshal(data, &variant0); err == nil {
+		u.Value = variant0
+		return nil
+	} else {
+		errors = append(errors, err)
+	}
+	var variant1 AnonymousOpponent
+	if err := json.Unmarshal(data, &variant1); err == nil {
+		u.Value = variant1
+		return nil
+	} else {
+		errors = append(errors, err)
+	}
+	var variant2 AiOpponent
+	if err := json.Unmarshal(data, &variant2); err == nil {
+		u.Value = variant2
+		return nil
+	} else {
+		errors = append(errors, err)
+	}
+	return fmt.Errorf("data did not match any variant of APIAccountPlayingResponseNowPlayingItemOpponent: %v", errors)
 }
 
 type APIAccountPlayingResponseNowPlayingItem struct {
@@ -3484,11 +3684,12 @@ type APIAccountPlayingResponseNowPlayingItem struct {
 	Color        GameColor                                       `json:"color"`
 	LastMove     string                                          `json:"lastMove"`
 	Source       GameSource                                      `json:"source"`
-	Status       *GameStatusName                                 `json:"status,omitempty"`
+	Status       *GameStatus                                     `json:"status,omitempty"`
 	Variant      Variant                                         `json:"variant"`
 	Speed        Speed                                           `json:"speed"`
 	Perf         PerfType                                        `json:"perf"`
 	Rated        bool                                            `json:"rated"`
+	Rating       int64                                           `json:"rating"`
 	HasMoved     bool                                            `json:"hasMoved"`
 	Opponent     APIAccountPlayingResponseNowPlayingItemOpponent `json:"opponent"`
 	IsMyTurn     bool                                            `json:"isMyTurn"`
@@ -3558,6 +3759,17 @@ func (u *APIExportBookmarksResponse) UnmarshalJSON(data []byte) error {
 	return fmt.Errorf("data did not match any variant of APIExportBookmarksResponse: %v", errors)
 }
 
+type APIVersionResponseServer struct {
+	// When the deployed server was built
+	Date time.Time `json:"date"`
+	// Git commit hash of the deployed lila version
+	Commit string `json:"commit"`
+}
+
+type APIVersionResponse struct {
+	Server APIVersionResponseServer `json:"server"`
+}
+
 type TvChannelsResponse struct {
 	Bot           TvGame `json:"bot"`
 	Blitz         TvGame `json:"blitz"`
@@ -3604,7 +3816,7 @@ type APITournamentPostBody struct {
 	// Anything you want to tell players about the tournament
 	Description *string `json:"description,omitempty"`
 	// Make the tournament private, and restrict access with a password.
-	// You can also [generate user-specific entry codes](https://github.com/lichess-org/api/tree/master/example/tournament-entry-code)
+	// You can also [generate user-specific entry codes](https://github.com/lichess-org/api-demo/tree/master/example/tournament-entry-code)
 	// based on this password.
 	Password *string `json:"password,omitempty"`
 	// Set the ID of a team you lead to create a team battle.
@@ -3679,7 +3891,7 @@ type APITournamentUpdateBody struct {
 
 type APITournamentJoinBody struct {
 	// The tournament password, if one is required.
-	// Can also be a [user-specific entry code](https://github.com/lichess-org/api/tree/master/example/tournament-entry-code)
+	// Can also be a [user-specific entry code](https://github.com/lichess-org/api-demo/tree/master/example/tournament-entry-code)
 	// generated and shared by the organizer.
 	Password *string `json:"password,omitempty"`
 	// The team to join the tournament with, for team battle tournaments
@@ -3868,7 +4080,7 @@ type ResultsBySwissResponse struct {
 	Absent   *bool   `json:"absent,omitempty"`
 	Rank     int64   `json:"rank"`
 	Points   float64 `json:"points"`
-	TieBreak int64   `json:"tieBreak"`
+	TieBreak float64 `json:"tieBreak"`
 	Rating   int64   `json:"rating"`
 	Username string  `json:"username"`
 	// only appears if the user is a titled player or a bot user
@@ -3959,13 +4171,20 @@ type TeamIDUsersResponse struct {
 	JoinedTeamAt *int64 `json:"joinedTeamAt,omitempty"`
 	ID           string `json:"id"`
 	Name         string `json:"name"`
+	// See [available flair list and images](https://github.com/lichess-org/lila/tree/master/public/flair)
+	Flair *Flair `json:"flair,omitempty"`
 	// only appears if the user is a titled player or a bot user
 	Title *Title `json:"title,omitempty"`
+	// Use patronColor value instead to determine if player is a patron.
+	//
+	// Deprecated: this field is deprecated.
+	Patron *Patron `json:"patron,omitempty"`
 	// Players can choose a color for their Patron wings.
 	// See [here for the color mappings](https://github.com/lichess-org/lila/blob/master/ui/lib/css/abstract/_patron-colors.scss).
 	//
 	// The presence of this field indicates the player is an active Patron.
 	PatronColor *PatronColor `json:"patronColor,omitempty"`
+	URL         *string      `json:"url,omitempty"`
 }
 
 type TeamIDJoinBody struct {
@@ -4435,6 +4654,10 @@ type ChallengeOpenBody struct {
 	ExpiresAt *int64 `json:"expiresAt,omitempty"`
 }
 
+type BulkPairingListResponse struct {
+	Bulks []BulkPairing `json:"bulks"`
+}
+
 type BulkPairingCreateBody struct {
 	// OAuth tokens of all the players to pair, with the syntax `tokenOfWhitePlayerInGame1:tokenOfBlackPlayerInGame1,tokenOfWhitePlayerInGame2:tokenOfBlackPlayerInGame2,...`.
 	// The 2 tokens of the players of a game are separated with `:`. The first token gets the white pieces. Games are separated with `,`.
@@ -4468,6 +4691,7 @@ type BulkPairingCreateBody struct {
 	// `{opponent}` and `{game}` are placeholders that will be replaced with the opponent and the game URLs.
 	// You can omit this field to send the default message,
 	// but if you set your own message, it must at least contain the `{game}` placeholder.
+	// You can also disable messages entirely, by setting the template to `{noMessage}`. You will then need to notify the players yourself about their games.
 	Message *string `json:"message,omitempty"`
 	// Extra game rules separated by commas.
 	// Example: `noAbort,noRematch`
@@ -4483,6 +4707,9 @@ type AdminChallengeTokensBody struct {
 
 type InboxUsernameBody struct {
 	Text string `json:"text"`
+	// Optional oauth token of the user you are sending a message to.
+	// It proves you have some kind of relationship with the user, and increases the chances of message delivery.
+	DestToken *string `json:"destToken,omitempty"`
 }
 
 type APIExternalEngineAnalyseBody struct {
@@ -4581,6 +4808,13 @@ type CloudEvalPvsItemBase struct {
 	// Variation in UCI notation (King to rook for Chess960-compatible
 	// castling notation)
 	Moves string `json:"moves"`
+}
+
+// APIAccountPlayingResponseNowPlayingItemOpponentBase - The properties every variant of APIAccountPlayingResponseNowPlayingItemOpponent declares.
+// Derived from the variants rather than declared by the spec, so it
+// changes when they do.
+type APIAccountPlayingResponseNowPlayingItemOpponentBase struct {
+	Username string `json:"username"`
 }
 
 // APIStreamEventResponseBase - The properties every variant of APIStreamEventResponse declares.
