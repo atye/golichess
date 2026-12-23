@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**Player**](UsersAPI.md#Player) | **Get** /api/player | Get all top 10
 [**PlayerTopNbPerfType**](UsersAPI.md#PlayerTopNbPerfType) | **Get** /api/player/top/{nb}/{perfType} | Get one leaderboard
 [**ReadNote**](UsersAPI.md#ReadNote) | **Get** /api/user/{username}/note | Get notes for a user
+[**StreamerChannels**](UsersAPI.md#StreamerChannels) | **Get** /api/streamer/channels | Get approved streamer channels
 [**StreamerLive**](UsersAPI.md#StreamerLive) | **Get** /api/streamer/live | Get live streamers
 [**WriteNote**](UsersAPI.md#WriteNote) | **Post** /api/user/{username}/note | Add a note for a user
 
@@ -808,6 +809,67 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StreamerChannels
+
+> StreamerChannels200Response StreamerChannels(ctx).Execute()
+
+Get approved streamer channels
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/atye/golichess/openapigenerator"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsersAPI.StreamerChannels(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.StreamerChannels``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StreamerChannels`: StreamerChannels200Response
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.StreamerChannels`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiStreamerChannelsRequest struct via the builder pattern
+
+
+### Return type
+
+[**StreamerChannels200Response**](StreamerChannels200Response.md)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/x-ndjson
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

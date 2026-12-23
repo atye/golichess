@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Players** | [**GamePlayers**](GamePlayers.md) |  | 
 **InitialFen** | Pointer to **string** |  | [optional] 
 **Winner** | Pointer to [**GameColor**](GameColor.md) |  | [optional] 
+**AbortedBy** | Pointer to [**GameColor**](GameColor.md) |  | [optional] 
 **Opening** | Pointer to [**GameOpening**](GameOpening.md) |  | [optional] 
 **Moves** | Pointer to **string** |  | [optional] 
 **Pgn** | Pointer to **string** |  | [optional] 
@@ -300,6 +301,31 @@ SetWinner sets Winner field to given value.
 `func (o *GameJson) HasWinner() bool`
 
 HasWinner returns a boolean if a field has been set.
+
+### GetAbortedBy
+
+`func (o *GameJson) GetAbortedBy() GameColor`
+
+GetAbortedBy returns the AbortedBy field if non-nil, zero value otherwise.
+
+### GetAbortedByOk
+
+`func (o *GameJson) GetAbortedByOk() (*GameColor, bool)`
+
+GetAbortedByOk returns a tuple with the AbortedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAbortedBy
+
+`func (o *GameJson) SetAbortedBy(v GameColor)`
+
+SetAbortedBy sets AbortedBy field to given value.
+
+### HasAbortedBy
+
+`func (o *GameJson) HasAbortedBy() bool`
+
+HasAbortedBy returns a boolean if a field has been set.
 
 ### GetOpening
 

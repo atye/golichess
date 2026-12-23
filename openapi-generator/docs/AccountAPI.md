@@ -7,7 +7,6 @@ Method | HTTP request | Description
 [**Account**](AccountAPI.md#Account) | **Get** /api/account/preferences | Get my preferences
 [**AccountEmail**](AccountAPI.md#AccountEmail) | **Get** /api/account/email | Get my email address
 [**AccountKid**](AccountAPI.md#AccountKid) | **Get** /api/account/kid | Get my kid mode status
-[**AccountKidPost**](AccountAPI.md#AccountKidPost) | **Post** /api/account/kid | Set my kid mode status
 [**AccountMe**](AccountAPI.md#AccountMe) | **Get** /api/account | Get my profile
 
 
@@ -180,72 +179,6 @@ Other parameters are passed through a pointer to a apiAccountKidRequest struct v
 ### Return type
 
 [**AccountKid200Response**](AccountKid200Response.md)
-
-### Authorization
-
-[OAuth2](../README.md#OAuth2)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## AccountKidPost
-
-> Ok AccountKidPost(ctx).V(v).Execute()
-
-Set my kid mode status
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/atye/golichess/openapigenerator"
-)
-
-func main() {
-	v := true // bool | Kid mode status
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AccountAPI.AccountKidPost(context.Background()).V(v).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AccountAPI.AccountKidPost``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `AccountKidPost`: Ok
-	fmt.Fprintf(os.Stdout, "Response from `AccountAPI.AccountKidPost`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiAccountKidPostRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **v** | **bool** | Kid mode status | 
-
-### Return type
-
-[**Ok**](Ok.md)
 
 ### Authorization
 

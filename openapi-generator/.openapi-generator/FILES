@@ -308,6 +308,7 @@ docs/SpectatorGameChat.md
 docs/SpectatorGameChatLinesInner.md
 docs/Speed.md
 docs/StatByFideTC.md
+docs/StreamerChannels200Response.md
 docs/StreamerLive200ResponseInner.md
 docs/StreamerLive200ResponseInnerAllOfStream.md
 docs/StreamerLive200ResponseInnerAllOfStreamer.md
@@ -659,6 +660,7 @@ model_spectator_game_chat.go
 model_spectator_game_chat_lines_inner.go
 model_speed.go
 model_stat_by_fide_tc.go
+model_streamer_channels_200_response.go
 model_streamer_live_200_response_inner.go
 model_streamer_live_200_response_inner_all_of_stream.go
 model_streamer_live_200_response_inner_all_of_streamer.go
