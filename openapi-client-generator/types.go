@@ -4221,6 +4221,17 @@ type StreamerLiveResponseItem struct {
 	Streamer *StreamerLiveResponseItemPart1Streamer `json:"streamer,omitempty"`
 }
 
+type StreamerChannelsResponse struct {
+	// The user ID of the streamer
+	ID string `json:"_id"`
+	// The homepage featuring tier of the streamer
+	Tier int64 `json:"tier"`
+	// The Twitch user ID. Absent if the streamer has no Twitch channel.
+	Twitch *string `json:"twitch,omitempty"`
+	// The YouTube channel ID. Absent if the streamer has no YouTube channel.
+	Youtube *string `json:"youtube,omitempty"`
+}
+
 type APIPlayerAutocompleteResponseVariant struct {
 	Result []LightUserOnline `json:"result,omitempty"`
 }

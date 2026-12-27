@@ -1419,6 +1419,20 @@ func (m *ResponseMeta) StreamerLiveHeaders() StreamerLiveHeaders {
 	}
 }
 
+// StreamerChannelsHeaders holds the headers StreamerChannels declares. A header the spec
+// types as something other than a string is nil when the response omits it.
+type StreamerChannelsHeaders struct {
+	AccessControlAllowOrigin string
+}
+
+// StreamerChannelsHeaders reads the headers StreamerChannels declares out of the captured
+// response.
+func (m *ResponseMeta) StreamerChannelsHeaders() StreamerChannelsHeaders {
+	return StreamerChannelsHeaders{
+		AccessControlAllowOrigin: m.Header.Get("Access-Control-Allow-Origin"),
+	}
+}
+
 // APICrosstableHeaders holds the headers APICrosstable declares. A header the spec
 // types as something other than a string is nil when the response omits it.
 type APICrosstableHeaders struct {

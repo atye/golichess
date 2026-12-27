@@ -230,7 +230,7 @@ type APIPuzzleNextParams struct {
 //
 // Get a random Lichess puzzle in JSON format.
 //
-// If authenticated, only returns puzzles that the user has never seen before.
+// If authenticated, only returns puzzles that the user has never solved before.
 //
 // **DO NOT** use this endpoint to enumerate puzzles for mass download. Instead, download the [full public puzzle database](https://database.lichess.org/#puzzles).
 func (c *Client) APIPuzzleNext(ctx context.Context, opts ...APIPuzzleNextParams) (*PuzzleAndGame, error) {
@@ -274,7 +274,7 @@ type APIPuzzleBatchSelectParams struct {
 //
 // Get a batch of random Lichess puzzles in JSON format.
 //
-// If authenticated, only returns puzzles that the user has never seen before.
+// If authenticated, only returns puzzles that the user has never solved before.
 //
 // **DO NOT** use this endpoint to enumerate puzzles for mass download. Instead, download the [full public puzzle database](https://database.lichess.org/#puzzles).
 func (c *Client) APIPuzzleBatchSelect(ctx context.Context, angle string, opts ...APIPuzzleBatchSelectParams) (*PuzzleBatchSelect, error) {
@@ -3434,6 +3434,22 @@ func (c *Client) StreamerLive(ctx context.Context) (*[]StreamerLiveResponseItem,
 
 	var result []StreamerLiveResponseItem
 	if err := c.do(ctx, "GET", path, nil, "", &result, "application/json", false); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// StreamerChannels - Get approved streamer channels
+//
+// **This endpoint can only be used by Lichess administrators. It will not work if you do not have the appropriate permissions.** To see who is currently streaming, use [Get live streamers](#tag/users/GET/api/streamer/live) instead.
+// Get the Twitch and YouTube channels of all approved streamers, whether or not they are currently live.
+// Streamers are streamed as [ndjson](#description/streaming-with-nd-json).
+func (c *Client) StreamerChannels(ctx context.Context) (*StreamerChannelsResponse, error) {
+
+	path := "/api/streamer/channels"
+
+	var result StreamerChannelsResponse
+	if err := c.do(ctx, "GET", path, nil, "", &result, "application/x-ndjson", true); err != nil {
 		return nil, err
 	}
 	return &result, nil
